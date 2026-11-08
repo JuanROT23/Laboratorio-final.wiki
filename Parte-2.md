@@ -73,6 +73,7 @@ Se usa enrutamiento dual sin redistribución en ese nodo
 **B. ISP_ FL:**
 
 Se usa OSPF en el Backbone área 0
+
 <img width="606" height="197" alt="image" src="https://github.com/user-attachments/assets/1f647478-2bdb-49cf-ab65-de6b04dcf152" />
 
 **C. ISP_BOG (Router frontera):**
@@ -84,6 +85,7 @@ Se usa EIGRP, OSPF y redistribución
 **D. ISP_ESP (Router frontera):**
 
 Se usa EIGRP, OSPF y redistribución
+
 <img width="346" height="304" alt="image" src="https://github.com/user-attachments/assets/76bc9468-9bf3-432d-9f68-bef7e0f49206" />
 
 **E. Rutas por defecto en routers corporativos:**
