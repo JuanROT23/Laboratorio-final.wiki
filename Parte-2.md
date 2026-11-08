@@ -60,7 +60,7 @@ Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cad
 
 ### 2.3. Enrutamiento en internet
 
-Para este caso tenemos que asignarle EIGRP para las conexiones del ISP_NET menos para la ISP_FL, ya que esa como tiene OSPFv2 lo configuramos con esa salida para que no haya bucles de protocolos y pase de uno a otro. La red WAN se divide en dos dominios de enrutamiento, donde la parte de arriba trabaja con EIGRP y el de abajo con OSPFv2. Luego, para los routers de frontera, es decir, ISP_BOG e ISP_ESP, se aplicará una redistribución bidireccional. OSPF se aplica en EIGRP con metricas manuales, y EIGRP se aplica en OSPF conservando subredes. Adicionalmente, las interfaces que van a los routers de la empresa se declaran como pasivas en EIGRP para que no se envien paquetes de enrutamiento innecesarios hacia los clientes. Es por ello que en los routers R1_BOG y R2_ESP se configura una ruta por defecto hacia la nube.[1][2][3][4][5][6]
+Para este caso tenemos que asignarle EIGRP para las conexiones del ISP_NET menos para la ISP_FL, ya que esa como tiene OSPFv2 lo configuramos con esa salida para que no haya bucles de protocolos y pase de uno a otro. La red WAN se divide en dos dominios de enrutamiento, donde la parte de arriba trabaja con EIGRP [1][2] y el de abajo con OSPFv2 [3]. Luego, para los routers de frontera, es decir, ISP_BOG e ISP_ESP, se aplicará una redistribución bidireccional. OSPF se aplica en EIGRP con metricas manuales, y EIGRP se aplica en OSPF conservando subredes. Adicionalmente, las interfaces que van a los routers de la empresa se declaran como pasivas en EIGRP para que no se envien paquetes de enrutamiento innecesarios hacia los clientes. Es por ello que en los routers R1_BOG y R2_ESP se configura una ruta por defecto hacia la nube.[4][5][6]
 
 A continuación se muestran los comandos de enrutamiento:
 
@@ -145,4 +145,32 @@ Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores
 <img width="250" height="355" alt="image" src="https://github.com/user-attachments/assets/2d92afa9-241f-4055-954c-10d9a7bc0664" />
 
 
+### 2.5 Enrutamiento Inter-VLAN y Puertas de Enlace IPv6
 
+En el router en Bogotá, se implementa router-on-a-stick sobre fa0/1 para levantar subinterfaces lógicas para cada VLAN asignando la IP de gateway (/64) con la dirección link-local FE80::1. Por otro lado, En Madrid el enrutamiento inter-VLAN se hace con el Multilayer switch usando interfaces virtuales de switch. El puerto gi1/0/1 de este switch se convierten un puerto enrutado de capa 3 para poder interconectarse con R2_ESP usando la subred 2001:1200:ED25:1::/64. A continuación se muestran los comandos de Gateway Inter-VLAN:
+
+* En R1_BOG:
+
+Se implementa router-on-a-stick con DMZ
+
+
+<img width="355" height="683" alt="image" src="https://github.com/user-attachments/assets/6d39a732-35ab-4c8f-b9a9-05db853f838d" />
+
+* Multilayer switch
+<img width="338" height="604" alt="image" src="https://github.com/user-attachments/assets/b312eb64-df52-4b57-add9-3dc64d4204fb" />
+
+* En R2_ESP (interfaz hacia multilayer switch)
+<img width="374" height="186" alt="image" src="https://github.com/user-attachments/assets/b78c3953-1386-4a78-8076-88ecf0bfaa25" />
+
+### 2.6. Servicios de Red: Asignación IPv6, DNS y Servidor Web
+
+Se asignará IPv6 usando SLAAC y stateless DHCPv6 usando un esquema sin estado para evitar la sobrecarga de estado en tablas. El router y el MLSW envían mensajes RA , haciendo que las PCs autogeneren su dirección GUA con SLAAC y a consultar el servidor DHCP local para obtener el servidor DNS y el nombre del dominio (2001:1200:EC15:1::11 y jebmlfbpjdor.net). Adicionalmente activamos el servicio DNS y creamos un registro AAAA para asociar el dominio solicitado con la IP del servidor web.
+
+Entonces, en resumen ¿por qué elegimos sin estado?:
+
+1. Es suficiente: las ACLs y SNMP sólo necesitan saber en qué red está cada PC, no
+su dirección exacta.
+2. Cada PC queda en la red correcta de forma automática, porque el prefijo lo anuncia
+su propio gateway.
+3. Es más simple y eficiente: el servidor no guarda una tabla de direcciones, solo
+entrega el DNS y el dominio.
