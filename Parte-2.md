@@ -261,3 +261,23 @@ Ahora podemos evidenciar que si hacemos ping desde el PC7 al servidor web la inf
 
 Implementamos ACLs IPv6 extendidas las cuales están ubicadas cerca al origen del trafico [9][10]. Además, en la VLAN 51 (guest) se deniega el puerto HTTPS (443) hacia el servidor web (2001:1200:EC15:1::10), haciendo que el trafico sea por HTTP (80). Finalmente, bloqueamos el puerto UDP 161 a todas las redes, dejando que los equipos de la VLAN 52 (internal) a enviar mensajes de monitoreo a sus enrutadores locales
 
+* Multilayer switch:
+
+<img width="623" height="282" alt="image" src="https://github.com/user-attachments/assets/b438c029-2753-4f2d-9078-bcc521964fbb" />
+<img width="592" height="185" alt="image" src="https://github.com/user-attachments/assets/b18f8f42-2b45-4584-94a6-5a08ecda330a" />
+
+* R2_MAD:
+
+<img width="320" height="129" alt="image" src="https://github.com/user-attachments/assets/0713dd14-cf1c-4fc3-8743-4c287924aff5" />
+
+
+En este caso el switch multilayer se encarga de hacer el filtro para gestionar la red del router
+de madrid.
+
+* R1_BOG:
+
+<img width="609" height="382" alt="image" src="https://github.com/user-attachments/assets/2f5e6aee-eb89-439a-9d5e-76e52ac3e22d" />
+<img width="573" height="295" alt="image" src="https://github.com/user-attachments/assets/51536fbe-8bd8-4b16-94b9-c2523fb303c0" />
+<img width="340" height="237" alt="image" src="https://github.com/user-attachments/assets/a4ea00b2-7976-4e23-8e75-d42430b6ed86" />
+
+
