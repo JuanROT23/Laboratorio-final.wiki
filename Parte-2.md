@@ -281,3 +281,51 @@ de madrid.
 <img width="340" height="237" alt="image" src="https://github.com/user-attachments/assets/a4ea00b2-7976-4e23-8e75-d42430b6ed86" />
 
 
+
+***
+
+### 2.10. Módulo IoT / Software: Employee Tracker
+
+Diseñamos un sistema de localización en interiores y telemetría de los empleados basados en cuatro componentes conectados mediante bluetooth low energy (BLE) y conexiones TCP. Primero se usa un Beacon BLE (empleado), el cual simula el desplazamiento fisico de un empleado en una cuadricula 100x100 metros y además transmite las coordenadas (x,y) de forma periódica. Luego, el Tracker APP escucha el beacon con la interfaz bluetooth y lo transmite mediante un socket cliente TCP hacia el servidor ubicado en la DMZ. El tracker server es el intermediario con IP fija (2001:1200:EC15:1::12) el cual escucha usando dos puertos concurrentes: el puerto 5000 recibe flujos de las tracker apps y el 6000 despacha eventos a los paneles de monitoreo conectados. Finalmente, el tracker Dashboard es un cliente TCP que se conecta al relay en el puerto 6000, procesa las tramas que entran, evalua si el empleado entro a una zona restringida por mas de 60 segundos o si tuvo cambios de actividad, l luego emite las alertas en consola.
+
+**A. Código del Beacon BLE (Dispositivo Empleado):**
+
+Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio.
+
+`from physical import *
+from bluetooth import *
+from time import *
+import random
+
+# Identificador del empleado y UUID del beacon (terminan en 5 por el equipo 5)
+EMPLOYEE_ID = "EMP-005"
+BEACON_UUID = "{00000000-0000-0000-0000-000000000005}"
+
+def main():
+    Bluetooth.init()
+    Bluetooth.enableBroadcast(True)
+
+    # Posicion inicial: centro del edificio (0 a 100 m)
+    x = 50
+    y = 50
+
+    while True:
+        # El empleado se mueve un poco cada segundo (maximo 5 m por eje)
+        x = x + random.randint(-5, 5)
+        y = y + random.randint(-5, 5)
+
+        # No dejar que se salga del edificio
+        x = max(0, min(100, x))
+        y = max(0, min(100, y))
+
+        # Mensaje: ID;X;Y
+        data = EMPLOYEE_ID + ";" + str(x) + ";" + str(y)
+        Bluetooth.broadcastBeacon(BEACON_UUID, data)
+        print("Beacon emitido: " + data)
+
+        delay(1000)   # cada 1 segundo, como pide el enunciado
+
+if __name__ == "__main__":
+    main()
+`
+
