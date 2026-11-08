@@ -290,7 +290,7 @@ Diseñamos un sistema de localización en interiores y telemetría de los emplea
 
 **A. Código del Beacon BLE (Dispositivo Empleado):**
 
-Se ubica en la pestaña Programming en el Beacon. Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio. [10][][][]
+Se ubica en la pestaña Programming en el Beacon. Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio. [11][12][13][14]
 
 `from physical import *
 from bluetooth import *
