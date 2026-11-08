@@ -30,28 +30,29 @@ Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la segu
 
 ### 2.2 Enlaces WAN seriales
 
-Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cada extremo DCE se define la frecuencia para establecer la sincronización de la transmisión, y para cada extremo DTE se signa la IP y se enciende la interfaz:
+Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cada extremo DCE (Marca el ritmo con el que se comunican )se define la frecuencia para establecer la sincronización de la transmisión, y para cada extremo DTE se signa la IP y se enciende la interfaz:
 
-A. ISP_BOG, extremo DCE:
+**A. ISP_BOG, extremo DCE hacia WAL y R1_BOG:**
 
-`configure terminal
-interface s0/1/0
- description Enlace a R1_BOG
- ip address 86.106.81.2 255.255.255.252
- clock rate 64000
- no shutdown
-exit
-interface s0/3/0
- description Enlace a ISP_NET
- ip address 86.106.81.5 255.255.255.252
- clock rate 64000
- no shutdown
-exit
-interface s0/3/1
- description Enlace a ISP_FL
- ip address 86.106.81.9 255.255.255.252
- clock rate 64000
- no shutdown
-exit
-end
-copy running-config startup-config`
+<img width="308" height="436" alt="image" src="https://github.com/user-attachments/assets/d85f63e5-976b-4e6e-9158-35a513ed6529" />
+
+**B. ISP_ESP, extremo DCE hacia R2_ESP:**
+
+<img width="331" height="393" alt="image" src="https://github.com/user-attachments/assets/27405a0e-d74d-46ed-8269-f657702a3e19" />
+
+**C. ISP_NET:**
+
+<img width="297" height="393" alt="image" src="https://github.com/user-attachments/assets/19552505-e5b0-4231-95e4-aed0079d0563" />
+
+**D. ISP_FL:**
+
+<img width="335" height="329" alt="image" src="https://github.com/user-attachments/assets/fafd7b9d-d56b-4c0a-8622-b2f6f9f929a1" />
+
+**E. Router corporativo hacia Internet (DTE):**
+
+* **En R1_BOG:**
+
+<img width="321" height="175" alt="image" src="https://github.com/user-attachments/assets/a8b5af75-87a9-4720-9799-fffde5b9f446" />
+
+* **En R2_ESP:**
+<img width="303" height="167" alt="image" src="https://github.com/user-attachments/assets/d37ad704-6351-4bff-b048-fd55944e9e8e" />
