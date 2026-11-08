@@ -28,4 +28,30 @@ Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la segu
 <img width="425" height="388" alt="image" src="https://github.com/user-attachments/assets/e70bc789-99f9-413a-a2a4-b29f823ce76e" />
 
 
-2.2 Enlaces WAN seriales 
+### 2.2 Enlaces WAN seriales
+
+Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cada extremo DCE se define la frecuencia para establecer la sincronización de la transmisión, y para cada extremo DTE se signa la IP y se enciende la interfaz:
+
+A. ISP_BOG, extremo DCE:
+
+`configure terminal
+interface s0/1/0
+ description Enlace a R1_BOG
+ ip address 86.106.81.2 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+interface s0/3/0
+ description Enlace a ISP_NET
+ ip address 86.106.81.5 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+interface s0/3/1
+ description Enlace a ISP_FL
+ ip address 86.106.81.9 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+end
+copy running-config startup-config`
