@@ -390,3 +390,72 @@ def main():
 if __name__ == "__main__":
     main()
 `
+
+**C. Código del Tracker Relay (Tracker Server - DMZ)**
+
+Acá implementamos dos instancias concurrentes de TCPServer. Se acumula en un bufer el flujo continuo de bytes para delimitar lineas terminadas en /n. Cuando la tracker App remite una linea valida, sel servidor la replica a todos los dashboards activos.
+
+
+`from tcp import *
+from time import *
+
+APP_PORT = 5000    # aqui se conecta la Tracker App (PC4)
+DASH_PORT = 6000   # aqui se conectan los Dashboards (PC7)
+
+app_clients = []   # conexiones activas de la Tracker App
+dashboards = []    # conexiones activas de Dashboards
+
+# Envia una linea a todos los Dashboards conectados
+def reenviar(linea):
+    for d in list(dashboards):
+        if d.connected():
+            d.send(linea + "\n")
+        else:
+            dashboards.remove(d)
+
+# Se conecta una Tracker App
+def onAppNewClient(client):
+    print("Tracker App conectada desde " + str(client.remoteIP()))
+    app_clients.append(client)
+    buffer = [""]
+
+    def onReceive(data):
+        # TCP es un flujo: se acumula y se corta por cada salto de linea
+        buffer[0] = buffer[0] + data
+        while "\n" in buffer[0]:
+            linea, buffer[0] = buffer[0].split("\n", 1)
+            if linea != "":
+                print("App -> Relay: " + linea + "  | reenviando a " + str(len(dashboards)) + " dashboard(s)")
+                reenviar(linea)
+
+    def onChange(tipo):
+        print("Conexion con la App cambio de estado: " + str(tipo))
+
+    client.onReceive(onReceive)
+    client.onConnectionChange(onChange)
+
+# Se conecta un Dashboard
+def onDashNewClient(client):
+    print("Dashboard conectado desde " + str(client.remoteIP()))
+    dashboards.append(client)
+
+    def onChange(tipo):
+        print("Conexion con el Dashboard cambio de estado: " + str(tipo))
+
+    client.onConnectionChange(onChange)
+
+appServer = TCPServer()
+dashServer = TCPServer()
+
+def main():
+    appServer.onNewClient(onAppNewClient)
+    dashServer.onNewClient(onDashNewClient)
+    appServer.listen(APP_PORT)
+    dashServer.listen(DASH_PORT)
+    print("Tracker Relay escuchando: App en el puerto " + str(APP_PORT) + ", Dashboards en el " + str(DASH_PORT))
+    while True:
+        sleep(3600)
+
+if __name__ == "__main__":
+    main()
+`
