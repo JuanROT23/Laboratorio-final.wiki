@@ -290,7 +290,7 @@ Diseñamos un sistema de localización en interiores y telemetría de los emplea
 
 **A. Código del Beacon BLE (Dispositivo Empleado):**
 
-Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio.
+Se ubica en la pestaña Programming en el Beacon. Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio. [10][][][]
 
 `from physical import *
 from bluetooth import *
@@ -328,4 +328,8 @@ def main():
 if __name__ == "__main__":
     main()
 `
+
+**B. Código de la Tracker App (PC4 - Bogotá):**
+
+Se ubica en la pestaña programming en el PC4. Aquí, se inicia el servicio bluetooth local para capturar tramas BLE. Se agrega de forma aleatoria un estado de actividad fisica (70% probable para mantener el estado, 30% de cambio a reposo, en movimiento o alta actividad) y luego envia el paquete al tracker relay (2001:1200:EC15:1::12:5000). En caso de caerse la conexión, se reintenta automáticamente cada 5 segundos.
 
