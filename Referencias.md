@@ -17,3 +17,11 @@
 [9]https://community.cisco.com/t5/networking-knowledge-base/cisco-access-control-lists-acl/ta-p/4182349
 
 [10]https://netacad.fit.vutbr.cz/wp-content/uploads/ccna/ccna2/v50/lectures/CCNA2_Chapter9.pdf
+
+[11]https://tutorials.ptnetacad.net/help/default/iot_python_api.htm
+
+[12]https://tutorials.ptnetacad.net/help/default/IpcAPI/class_bluetooth_manager.html
+
+[13]https://tutorials.ptnetacad.net/help/default/IpcAPI/class_custom_bluetooth_process.html
+
+[14]https://docs.python.org/3/builtins/functions.html#dir
