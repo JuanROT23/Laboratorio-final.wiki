@@ -467,7 +467,8 @@ Se ubica en la pestaña de programming en la PC7. En este se conecta el relay en
 * Monitorea la estancia en la zona "Sala de servidores" (coordenadas 40≤X≤60, 40≤Y≤60). Si permanece mas de 60 segs continuos, dispara una alerta de seguridad
 
 
-`from tcp import *
+`
+from tcp import *
 from time import *
 
 RELAY_IP = "2001:1200:EC15:1::12"
@@ -546,5 +547,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 `
 
