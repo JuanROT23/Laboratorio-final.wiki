@@ -60,7 +60,7 @@ Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cad
 
 ### 2.3. Enrutamiento en internet
 
-Para este caso tenemos que asignarle EIGRP para las conexiones del ISP_NET menos para la ISP_FL, ya que esa como tiene OSPFv2 lo configuramos con esa salida para que no haya bucles de protocolos y pase de uno a otro. La red WAN se divide en dos dominios de enrutamiento, donde la parte de arriba trabaja con EIGRP y el de abajo con OSPFv2. Luego, para los routers de frontera, es decir, ISP_BOG e ISP_ESP, se aplicará una redistribución bidireccional. OSPF se aplica en EIGRP con metricas manuales, y EIGRP se aplica en OSPF conservando subredes. Adicionalmente, las interfaces que van a los routers de la empresa se declaran como pasivas en EIGRP para que no se envien paquetes de enrutamiento innecesarios hacia los clientes. Es por ello que en los routers R1_BOG y R2_ESP se configura una ruta por defecto hacia la nube.
+Para este caso tenemos que asignarle EIGRP para las conexiones del ISP_NET menos para la ISP_FL, ya que esa como tiene OSPFv2 lo configuramos con esa salida para que no haya bucles de protocolos y pase de uno a otro. La red WAN se divide en dos dominios de enrutamiento, donde la parte de arriba trabaja con EIGRP y el de abajo con OSPFv2. Luego, para los routers de frontera, es decir, ISP_BOG e ISP_ESP, se aplicará una redistribución bidireccional. OSPF se aplica en EIGRP con metricas manuales, y EIGRP se aplica en OSPF conservando subredes. Adicionalmente, las interfaces que van a los routers de la empresa se declaran como pasivas en EIGRP para que no se envien paquetes de enrutamiento innecesarios hacia los clientes. Es por ello que en los routers R1_BOG y R2_ESP se configura una ruta por defecto hacia la nube.[1][2][3][4][5][6]
 
 A continuación se muestran los comandos de enrutamiento:
 
@@ -102,7 +102,7 @@ Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o c
 
 ### 2.4 Configuracion de capa 2: VLANs, enlaces troncales y puertos de acceso
 
-Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores de acceso. Además, se configuran los enlaces trúncales siguiendo el estandar IEEE 802.1Q haciendo que el trafico de control de la VLAN nativa 59 viaje sin etiquetar y que sea aislado de la VLAN 1. Finalmente, se asignan los puertos de acceso hacia los PCs, servidores e impresoras. A continuación se muestra el proceso de la configuración de lo ya antes mencionado: 
+Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores de acceso. Además, se configuran los enlaces trúncales siguiendo el estandar IEEE 802.1Q haciendo que el trafico de control de la VLAN nativa 59 viaje sin etiquetar y que sea aislado de la VLAN 1. Finalmente, se asignan los puertos de acceso hacia los PCs, servidores e impresoras [7]. A continuación se muestra el proceso de la configuración de lo ya antes mencionado: 
 
 **A. Creación VLANS:**
 
@@ -132,7 +132,7 @@ Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores
 
 <img width="271" height="365" alt="image" src="https://github.com/user-attachments/assets/c900245b-6540-468c-a13b-f09fc716b35a" />
 
-*En SW3:
+* En SW3:
 
 <img width="205" height="335" alt="image" src="https://github.com/user-attachments/assets/b24f4b9d-e209-4645-b3f2-eaa867517925" />
 
