@@ -28,6 +28,9 @@ Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la segu
 <img width="425" height="388" alt="image" src="https://github.com/user-attachments/assets/e70bc789-99f9-413a-a2a4-b29f823ce76e" />
 
 
+***
+
+
 ### 2.2 Enlaces WAN seriales
 
 Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cada extremo DCE (Marca el ritmo con el que se comunican )se define la frecuencia para establecer la sincronización de la transmisión, y para cada extremo DTE se signa la IP y se enciende la interfaz:
@@ -56,6 +59,9 @@ Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cad
 
 * **En R2_ESP:**
 <img width="303" height="167" alt="image" src="https://github.com/user-attachments/assets/d37ad704-6351-4bff-b048-fd55944e9e8e" />
+
+
+***
 
 
 ### 2.3. Enrutamiento en internet
@@ -99,6 +105,9 @@ Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o c
 * En R2_ESP: 
 
 <img width="264" height="85" alt="image" src="https://github.com/user-attachments/assets/8d6b6fa7-d348-493f-ac9c-d4b8c8f342bc" />
+
+
+***
 
 ### 2.4 Configuracion de capa 2: VLANs, enlaces troncales y puertos de acceso
 
@@ -145,6 +154,9 @@ Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores
 <img width="250" height="355" alt="image" src="https://github.com/user-attachments/assets/2d92afa9-241f-4055-954c-10d9a7bc0664" />
 
 
+***
+
+
 ### 2.5 Enrutamiento Inter-VLAN y Puertas de Enlace IPv6
 
 En el router en Bogotá, se implementa router-on-a-stick sobre fa0/1 para levantar subinterfaces lógicas para cada VLAN asignando la IP de gateway (/64) con la dirección link-local FE80::1. Por otro lado, En Madrid el enrutamiento inter-VLAN se hace con el Multilayer switch usando interfaces virtuales de switch. El puerto gi1/0/1 de este switch se convierten un puerto enrutado de capa 3 para poder interconectarse con R2_ESP usando la subred 2001:1200:ED25:1::/64. A continuación se muestran los comandos de Gateway Inter-VLAN:
@@ -161,6 +173,9 @@ Se implementa router-on-a-stick con DMZ
 
 * En R2_ESP (interfaz hacia multilayer switch)
 <img width="374" height="186" alt="image" src="https://github.com/user-attachments/assets/b78c3953-1386-4a78-8076-88ecf0bfaa25" />
+
+
+***
 
 ### 2.6. Servicios de Red: Asignación IPv6, DNS y Servidor Web
 
@@ -192,6 +207,9 @@ Acá podemos observar cómo si está entregando los valores completos de DNS y n
 De misma manera los dispositivos de la red de madrid reciben su dirección y la información
 DNS
 
+
+***
+
 ### 2.7. Migración IPv6 sobre IPv4 y Enrutamiento Corporativo
 
 Para que la red corporativa (IPv6) se pueda comunicar con la red de Internet (IPv4), levantamos una interfaz virtual tunnel0 en R1_BOG y R2_ESP con modo de transporte IPv6ip. Con este túnel activamos el protocolo de enrutamiento dinámico EIGRPv6, declarando pasivas las interfaces de acceso a usuarios para que no se sature los switches con distintos paquetes de enrutamiento. A continuación se muestra los comandos de configuración para cada dispositivo:
@@ -216,4 +234,12 @@ Con las configuraciones anteriores, ahora podemos evidenciar que el flujo de men
 
 <img width="591" height="591" alt="image" src="https://github.com/user-attachments/assets/64db8eff-c621-4b0d-9d10-c145b5fd5640" />
 
+
+***
+
 ### 2.8. Seguridad de la Información
+
+Para que podamos proteger la información que pasa por la WAN pública, construimos un tunel IPsec (proceso de seguridad para que la
+información no viaje tal cuál por lo mismo que vimos en encriptación que hay que esconder los mensajes para evitar vulnerabilidades [8]) entre RI_BOG y R2_ESP. Primero definimos una politica ISAKMP fase 1 (encriptación AES 256, hash SHA, autenticación pre-compartida con clave vpnEquipo5 y Diffie-Hellman). Luego, definimos el transform-set ESP, vinculandolo con un crypto map activado
+
+En la Fase 2, se define el transform-set ESP (esp-aes esp-sha-hmac) y se vincula mediante un crypto map activado en las interfaces físicas seriales de salida. Una lista de acceso identifica el tráfico entre los dos routers para someterlo al cifrado.
