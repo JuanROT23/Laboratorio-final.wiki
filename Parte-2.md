@@ -240,6 +240,15 @@ Con las configuraciones anteriores, ahora podemos evidenciar que el flujo de men
 ### 2.8. Seguridad de la Información
 
 Para que podamos proteger la información que pasa por la WAN pública, construimos un tunel IPsec (proceso de seguridad para que la
-información no viaje tal cuál por lo mismo que vimos en encriptación que hay que esconder los mensajes para evitar vulnerabilidades [8]) entre RI_BOG y R2_ESP. Primero definimos una politica ISAKMP fase 1 (encriptación AES 256, hash SHA, autenticación pre-compartida con clave vpnEquipo5 y Diffie-Hellman). Luego, definimos el transform-set ESP, vinculandolo con un crypto map activado
+información no viaje tal cuál por lo mismo que vimos en encriptación que hay que esconder los mensajes para evitar vulnerabilidades [8]) entre RI_BOG y R2_ESP. Primero definimos una política ISAKMP fase 1 (encriptación AES 256, hash SHA, autenticación pre-compartida con clave vpnEquipo5 y Diffie-Hellman). Luego, definimos el transform-set ESP, vinculándolo con un crypto map activado sobre las interfaces físicas seriales de salida.
 
-En la Fase 2, se define el transform-set ESP (esp-aes esp-sha-hmac) y se vincula mediante un crypto map activado en las interfaces físicas seriales de salida. Una lista de acceso identifica el tráfico entre los dos routers para someterlo al cifrado.
+* R1_BOG:
+
+<img width="437" height="157" alt="image" src="https://github.com/user-attachments/assets/79ddd6b8-f964-40df-957a-f6aadaa35837" />
+<img width="423" height="308" alt="image" src="https://github.com/user-attachments/assets/dae88b04-3a96-4d34-bde7-f01e030d33c2" />
+
+*R2_ESP:
+
+<img width="440" height="228" alt="image" src="https://github.com/user-attachments/assets/a1166463-0744-4df2-9a18-9e3e224cb087" />
+<img width="299" height="221" alt="image" src="https://github.com/user-attachments/assets/dad1854e-2107-47fa-9ad3-05174d5936ec" />
+
