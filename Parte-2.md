@@ -466,8 +466,6 @@ Se ubica en la pestaña de programming en la PC7. En este se conecta el relay en
 * Si el empleado pasa de en reposo a alta actividad de forma repentina.
 * Monitorea la estancia en la zona "Sala de servidores" (coordenadas 40≤X≤60, 40≤Y≤60). Si permanece mas de 60 segs continuos, dispara una alerta de seguridad
 
-
-`
 from tcp import *
 from time import *
 
@@ -503,7 +501,7 @@ def procesar(linea):
         empleados[emp_id] = {"estado": estado, "entrada_zona": None, "alertado": False}
     info = empleados[emp_id]
 
-    # Alerta 1: actividad fisica anormal (de reposo a alta actividad de golpe)
+    # Alerta 1: actividad física anormal (de reposo a alta actividad de golpe)
     if info["estado"] == "En reposo" and estado == "Alta actividad":
         print("*** ALERTA: " + emp_id + " paso de 'En reposo' a 'Alta actividad' de forma repentina ***")
     info["estado"] = estado
@@ -547,6 +545,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-`
 
