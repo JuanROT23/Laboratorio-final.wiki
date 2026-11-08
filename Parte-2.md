@@ -247,8 +247,17 @@ información no viaje tal cuál por lo mismo que vimos en encriptación que hay 
 <img width="437" height="157" alt="image" src="https://github.com/user-attachments/assets/79ddd6b8-f964-40df-957a-f6aadaa35837" />
 <img width="423" height="308" alt="image" src="https://github.com/user-attachments/assets/dae88b04-3a96-4d34-bde7-f01e030d33c2" />
 
-*R2_ESP:
+* R2_ESP:
 
 <img width="440" height="228" alt="image" src="https://github.com/user-attachments/assets/a1166463-0744-4df2-9a18-9e3e224cb087" />
 <img width="299" height="221" alt="image" src="https://github.com/user-attachments/assets/dad1854e-2107-47fa-9ad3-05174d5936ec" />
+
+Ahora podemos evidenciar que si hacemos ping desde el PC7 al servidor web la información que viajaba se va encriptar.
+
+
+***
+
+### 2.9 Listas de Control de Acceso y Gestión SNMP
+
+Implementamos ACLs IPv6 extendidas las cuales están ubicadas cerca al origen del trafico [9][10]. Además, en la VLAN 51 (guest) se deniega el puerto HTTPS (443) hacia el servidor web (2001:1200:EC15:1::10), haciendo que el trafico sea por HTTP (80). Finalmente, bloqueamos el puerto UDP 161 a todas las redes, dejando que los equipos de la VLAN 52 (internal) a enviar mensajes de monitoreo a sus enrutadores locales
 
