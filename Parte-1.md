@@ -1,8 +1,8 @@
-### Esquema de direccionamiento y Diseño estructurado
+## Esquema de direccionamiento y Diseño estructurado
 
 ***
 
-## 1.1. Resumen
+### 1.1. Resumen
 
 El proyecto final de Redes y Comunicación de datos implementará el diseño de una red empresarial de forma intercontinental, la cual va a conectar la sede en Bogotá con la sede en Madrid usando el apartado de transporte público, Internet WAN. 
 
@@ -10,7 +10,7 @@ Se trabajará con distintos conceptos desarrollados en todo el semestre, donde e
 
 ***
 
-## 1.2. Asignación de espacios de red
+### 1.2. Asignación de espacios de red
 
 Como se menciona en el documento del proyecto final, se deberá establecer bloques de direccionamiento teniendo en cuenta el numero del grupo asignado en el laboratorio #2. En nuestro caso, el grupo es el numero 5 por lo que trabajaremos con X=5. Con esto, se obtiene lo siguiente:
 
