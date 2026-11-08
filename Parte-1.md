@@ -15,3 +15,13 @@ Se trabajará con distintos conceptos desarrollados en todo el semestre, donde e
 Como se menciona en el documento del proyecto final, se deberá establecer bloques de direccionamiento teniendo en cuenta el numero del grupo asignado en el laboratorio #2. En nuestro caso, el grupo es el numero 5 por lo que trabajaremos con X=5. Con esto, se obtiene lo siguiente:
 
 * Internet WAN: 86.106.81.0/24
+* Intranet Bogotá: 2001:1200:EA15::/48
+* DMZ y enlace ISP_BOG: 2001:1200:EC15::/48
+* Intranet Madrid: 2001:1200:EB25::/48
+* Enlace IPS_ESP: 2001:1200:ED25::/48
+
+
+***
+
+
+1.3. 
