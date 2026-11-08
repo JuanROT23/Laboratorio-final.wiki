@@ -100,3 +100,31 @@ Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o c
 
 <img width="264" height="85" alt="image" src="https://github.com/user-attachments/assets/8d6b6fa7-d348-493f-ac9c-d4b8c8f342bc" />
 
+### 2.4 Configuracion de capa 2: VLANs, enlaces troncales y puertos de acceso
+
+Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores de acceso. Además, se configuran los enlaces trúncales siguiendo el estandar IEEE 802.1Q haciendo que el trafico de control de la VLAN nativa 59 viaje sin etiquetar y que sea aislado de la VLAN 1. Finalmente, se asignan los puertos de acceso hacia los PCs, servidores e impresoras. A continuación se muestra el proceso de la configuración de lo ya antes mencionado: 
+
+**A. Creación VLANS:**
+
+<img width="253" height="317" alt="image" src="https://github.com/user-attachments/assets/f6835a22-114c-4c89-9178-c5ad4f349c64" />
+
+**B. Configuración de enlaces truncales (Trunk):**
+
+* En SW1 (Hacia SW2, SW3 y R1_BOG):
+
+<img width="254" height="153" alt="image" src="https://github.com/user-attachments/assets/b594203a-7253-4cd9-93cb-879e9b6b1331" />
+
+* En SW2 y SW3 (Hacia SW1 y entre ellos):
+
+<img width="249" height="146" alt="image" src="https://github.com/user-attachments/assets/7eb6465e-4f1c-4c3d-a6f2-45aaaa46b01e" />
+
+* En SW4 y SW5 (Madrid):
+
+<img width="248" height="143" alt="image" src="https://github.com/user-attachments/assets/77b0098b-bbad-43b9-87db-6027a6889d68" />
+
+* En Multilayer Switch (Enlaces de distribución hacia SW4 y SW5):
+
+<img width="229" height="127" alt="image" src="https://github.com/user-attachments/assets/70d348b0-463f-4ca1-81b4-4bfde8dfebec" />
+
+
+
