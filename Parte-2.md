@@ -333,3 +333,60 @@ if __name__ == "__main__":
 
 Se ubica en la pestaña programming en el PC4. Aquí, se inicia el servicio bluetooth local para capturar tramas BLE. Se agrega de forma aleatoria un estado de actividad fisica (70% probable para mantener el estado, 30% de cambio a reposo, en movimiento o alta actividad) y luego envia el paquete al tracker relay (2001:1200:EC15:1::12:5000). En caso de caerse la conexión, se reintenta automáticamente cada 5 segundos.
 
+`rom bluetooth import *
+from tcp import *
+from time import *
+import random
+
+PC4_SERVICE = "{00000000-0000-0000-0000-0000000000a5}"
+
+# Tracker Relay: Tracker_Server en la DMZ
+RELAY_IP = "2001:1200:EC15:1::12"
+RELAY_PORT = 5000
+
+ESTADOS = ["En reposo", "En movimiento", "Alta actividad"]
+
+client = TCPClient()
+estado_actual = "En reposo"
+
+# Estado de actividad aleatorio. Con 70% de probabilidad se mantiene
+# el estado anterior; con 30% cambia a uno al azar. Asi el
+# comportamiento es mas realista y los cambios bruscos son eventos.
+def elegir_estado():
+    global estado_actual
+    if random.random() < 0.3:
+        estado_actual = random.choice(ESTADOS)
+    return estado_actual
+
+# Llega un mensaje del beacon por Bluetooth
+def onBtReceive(srcMac, srcService, dstMac, dstService, data):
+    paquete = data + ";" + elegir_estado()
+    print("Beacon -> " + paquete)
+    if client.connected():
+        client.send(paquete + "\n")
+        print("   enviado al Tracker Relay")
+    else:
+        print("   (sin conexion con el Tracker Relay)")
+
+# Cambia el estado de la conexion TCP
+def onTCPConnectionChange(tipo):
+    print("Conexion TCP cambio de estado: " + str(tipo))
+
+def main():
+    Bluetooth.init()
+    service = BluetoothService()
+    service.start(PC4_SERVICE)
+    service.onReceive(onBtReceive)
+    client.onConnectionChange(onTCPConnectionChange)
+    print("Tracker App iniciada")
+
+    # Cada 5 segundos, si no hay conexion con el Relay, reintenta
+    while True:
+        if not client.connected():
+            print("Conectando al Tracker Relay [" + RELAY_IP + "]:" + str(RELAY_PORT) + "...")
+            client.connect(RELAY_IP, RELAY_PORT)
+        sleep(5)
+
+if __name__ == "__main__":
+    main()
+`
