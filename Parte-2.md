@@ -26,3 +26,6 @@ Se configuró desde el SW1 al SW5 para asegurar las contraseñas estándar, bann
 Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la seguridad basica ya mencionada, se habilita el motor de conmutación y se activa el enrutamiento para IPv4 e IPv6. Así, este dispositivo pueda actuar como router y conmute entre VLANs sin usar un router externo.
 
 <img width="425" height="388" alt="image" src="https://github.com/user-attachments/assets/e70bc789-99f9-413a-a2a4-b29f823ce76e" />
+
+
+2.2 Enlaces WAN seriales 
