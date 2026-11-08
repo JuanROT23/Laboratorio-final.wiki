@@ -56,3 +56,45 @@ Configuraremos las interfaces seriales WIC-2T con sus direcciones IPv4. Para cad
 
 * **En R2_ESP:**
 <img width="303" height="167" alt="image" src="https://github.com/user-attachments/assets/d37ad704-6351-4bff-b048-fd55944e9e8e" />
+
+
+### 2.3. Enrutamiento en internet
+
+Para este caso tenemos que asignarle EIGRP para las conexiones del ISP_NET menos para la ISP_FL, ya que esa como tiene OSPFv2 lo configuramos con esa salida para que no haya bucles de protocolos y pase de uno a otro. La red WAN se divide en dos dominios de enrutamiento, donde la parte de arriba trabaja con EIGRP y el de abajo con OSPFv2. Luego, para los routers de frontera, es decir, ISP_BOG e ISP_ESP, se aplicará una redistribución bidireccional. OSPF se aplica en EIGRP con metricas manuales, y EIGRP se aplica en OSPF conservando subredes. Adicionalmente, las interfaces que van a los routers de la empresa se declaran como pasivas en EIGRP para que no se envien paquetes de enrutamiento innecesarios hacia los clientes. Es por ello que en los routers R1_BOG y R2_ESP se configura una ruta por defecto hacia la nube.
+
+A continuación se muestran los comandos de enrutamiento:
+
+**A. ISP_NET:**
+
+Se usa enrutamiento dual sin redistribución en ese nodo
+
+<img width="265" height="249" alt="image" src="https://github.com/user-attachments/assets/74893f9c-8daa-4ab7-b6de-bf478bd96a72" />
+
+**B. ISP_ FL:**
+
+Se usa OSPF en el Backbone área 0
+<img width="606" height="197" alt="image" src="https://github.com/user-attachments/assets/1f647478-2bdb-49cf-ab65-de6b04dcf152" />
+
+**C. ISP_BOG (Router frontera):**
+
+Se usa EIGRP, OSPF y redistribución
+
+<img width="335" height="298" alt="image" src="https://github.com/user-attachments/assets/07758947-383f-49a7-a94b-caffa4ee8f11" />
+
+**D. ISP_ESP (Router frontera):**
+
+Se usa EIGRP, OSPF y redistribución
+<img width="346" height="304" alt="image" src="https://github.com/user-attachments/assets/76bc9468-9bf3-432d-9f68-bef7e0f49206" />
+
+**E. Rutas por defecto en routers corporativos:**
+
+Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o cómo llegar a los diferentes destinos pasando en este caso por el ISP_BOG.
+
+* En R1_BOG:
+
+<img width="251" height="85" alt="image" src="https://github.com/user-attachments/assets/75291357-7995-49d3-bc26-594287722578" />
+
+* En R2_ESP: 
+
+<img width="264" height="85" alt="image" src="https://github.com/user-attachments/assets/8d6b6fa7-d348-493f-ac9c-d4b8c8f342bc" />
+
