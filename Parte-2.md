@@ -459,3 +459,92 @@ def main():
 if __name__ == "__main__":
     main()
 `
+
+**D. Código del Tracker Dashboard (PC7 - Madrid):**
+
+Se ubica en la pestaña de programming en la PC7. En este se conecta el relay en el puerto 6000, se desglosa cada mensaje en (ID,x,y,estado) y evalua:
+* Si el empleado pasa de en reposo a alta actividad de forma repentina.
+* Monitorea la estancia en la zona "Sala de servidores" (coordenadas 40≤X≤60, 40≤Y≤60). Si permanece mas de 60 segs continuos, dispara una alerta de seguridad
+
+
+`from tcp import *
+from time import *
+
+RELAY_IP = "2001:1200:EC15:1::12"
+RELAY_PORT = 6000
+
+# Zona restringida: "Sala de servidores", un cuadrado en el centro del edificio (metros)
+ZONA_NOMBRE = "Sala de servidores"
+ZONA_X_MIN, ZONA_X_MAX = 40, 60
+ZONA_Y_MIN, ZONA_Y_MAX = 40, 60
+LIMITE_SEGUNDOS = 60
+
+client = TCPClient()
+buffer = [""]
+
+# Estado por empleado: ultimo estado de actividad, cuando entro a la zona y si ya hubo alerta
+empleados = {}
+
+def en_zona(x, y):
+    return ZONA_X_MIN <= x <= ZONA_X_MAX and ZONA_Y_MIN <= y <= ZONA_Y_MAX
+
+def procesar(linea):
+    partes = linea.split(";")
+    if len(partes) != 4:
+        return
+    emp_id = partes[0]
+    x = int(partes[1])
+    y = int(partes[2])
+    estado = partes[3]
+    ahora = uptime()
+
+    if emp_id not in empleados:
+        empleados[emp_id] = {"estado": estado, "entrada_zona": None, "alertado": False}
+    info = empleados[emp_id]
+
+    # Alerta 1: actividad fisica anormal (de reposo a alta actividad de golpe)
+    if info["estado"] == "En reposo" and estado == "Alta actividad":
+        print("*** ALERTA: " + emp_id + " paso de 'En reposo' a 'Alta actividad' de forma repentina ***")
+    info["estado"] = estado
+
+    # Alerta 2: mas de 60 segundos en la zona restringida
+    if en_zona(x, y):
+        if info["entrada_zona"] is None:
+            info["entrada_zona"] = ahora
+            info["alertado"] = False
+        tiempo = int(ahora - info["entrada_zona"])
+        zona_txt = "DENTRO de " + ZONA_NOMBRE + " (" + str(tiempo) + " s)"
+        if tiempo > LIMITE_SEGUNDOS and not info["alertado"]:
+            print("*** ALERTA: " + emp_id + " lleva mas de " + str(LIMITE_SEGUNDOS) + " s en " + ZONA_NOMBRE + " ***")
+            info["alertado"] = True
+    else:
+        info["entrada_zona"] = None
+        info["alertado"] = False
+        zona_txt = "fuera de zonas restringidas"
+
+    print(emp_id + " | X=" + str(x) + " m, Y=" + str(y) + " m | " + estado + " | " + zona_txt)
+
+def onReceive(data):
+    buffer[0] = buffer[0] + data
+    while "\n" in buffer[0]:
+        linea, buffer[0] = buffer[0].split("\n", 1)
+        if linea != "":
+            procesar(linea)
+
+def onChange(tipo):
+    print("Conexion con el Relay cambio de estado: " + str(tipo))
+
+def main():
+    client.onReceive(onReceive)
+    client.onConnectionChange(onChange)
+    print("Tracker Dashboard iniciado")
+    while True:
+        if not client.connected():
+            print("Conectando al Tracker Relay [" + RELAY_IP + "]:" + str(RELAY_PORT) + "...")
+            client.connect(RELAY_IP, RELAY_PORT)
+        sleep(5)
+
+if __name__ == "__main__":
+    main()
+`
+
