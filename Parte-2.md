@@ -179,8 +179,41 @@ A continuación se muestran los comandos de Asignación IPv6:
 
 * R1_BOG:
 
-<img width="268" height="297" alt="image" src="https://github.com/user-attachments/assets/22f7fcdc-2eb5-4803-bf13-1e50c9c2641a" />
 <img width="596" height="471" alt="image" src="https://github.com/user-attachments/assets/11a1be00-de83-4d77-b677-d71702eb47a9" />
+<img width="268" height="297" alt="image" src="https://github.com/user-attachments/assets/22f7fcdc-2eb5-4803-bf13-1e50c9c2641a" />
+
+Acá podemos observar cómo si está entregando los valores completos de DNS y no solo generando la dirección con SLAAC.
+
+* Multilayer Switch:
+
+<img width="603" height="471" alt="image" src="https://github.com/user-attachments/assets/f46cbcd8-fc47-4f52-b60e-62189e06ea0c" />
+<img width="245" height="296" alt="image" src="https://github.com/user-attachments/assets/07ee3240-1f9d-49a3-9bab-6e76ae867d9d" />
+
+De misma manera los dispositivos de la red de madrid reciben su dirección y la información
+DNS
+
+### 2.7. Migración IPv6 sobre IPv4 y Enrutamiento Corporativo
+
+Para que la red corporativa (IPv6) se pueda comunicar con la red de Internet (IPv4), levantamos una interfaz virtual tunnel0 en R1_BOG y R2_ESP con modo de transporte IPv6ip. Con este túnel activamos el protocolo de enrutamiento dinámico EIGRPv6, declarando pasivas las interfaces de acceso a usuarios para que no se sature los switches con distintos paquetes de enrutamiento. A continuación se muestra los comandos de configuración para cada dispositivo:
+
+* En R1_BOG (Túnel 0 y EIGRPv6):
+
+<img width="422" height="335" alt="image" src="https://github.com/user-attachments/assets/8e83f1a6-d228-49a2-b0d4-e9e62b7dfd11" />
+<img width="345" height="378" alt="image" src="https://github.com/user-attachments/assets/c29fec19-cfd8-414f-90c8-135461d6e1a6" />
+
+* En R2_ESP (Túnel 0 y EIGRPv6):
+
+<img width="395" height="268" alt="image" src="https://github.com/user-attachments/assets/47aaee84-e0bd-4b37-bb1d-6ebc8137eec7" />
+<img width="428" height="231" alt="image" src="https://github.com/user-attachments/assets/2a83e665-29b7-4c45-836d-1cc29d5f0bfb" />
+
+* En Multilayer Switch (EIGRPv6 en Madrid):
+
+<img width="256" height="272" alt="image" src="https://github.com/user-attachments/assets/34899400-3ca9-4a8f-a9ec-fa2c817b0c05" />
+<img width="308" height="253" alt="image" src="https://github.com/user-attachments/assets/f3c87638-c08c-482b-9f3d-e85df396c040" />
 
 
+Con las configuraciones anteriores, ahora podemos evidenciar que el flujo de mensajes pasa correctamente al otro lado de la topología:
 
+<img width="591" height="591" alt="image" src="https://github.com/user-attachments/assets/64db8eff-c621-4b0d-9d10-c145b5fd5640" />
+
+### 2.8. Seguridad de la Información
