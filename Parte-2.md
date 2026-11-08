@@ -174,3 +174,13 @@ su dirección exacta.
 su propio gateway.
 3. Es más simple y eficiente: el servidor no guarda una tabla de direcciones, solo
 entrega el DNS y el dominio.
+
+A continuación se muestran los comandos de Asignación IPv6:
+
+* R1_BOG:
+
+<img width="268" height="297" alt="image" src="https://github.com/user-attachments/assets/22f7fcdc-2eb5-4803-bf13-1e50c9c2641a" />
+<img width="596" height="471" alt="image" src="https://github.com/user-attachments/assets/11a1be00-de83-4d77-b677-d71702eb47a9" />
+
+
+
