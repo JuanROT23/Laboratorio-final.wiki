@@ -126,5 +126,23 @@ Para esta parte se crea las 4 VLANs corporativas en cada uno de los conmutadores
 
 <img width="229" height="127" alt="image" src="https://github.com/user-attachments/assets/70d348b0-463f-4ca1-81b4-4bfde8dfebec" />
 
+**C. Configuración de Puertos de Acceso:**
+
+* En SW2:
+
+<img width="271" height="365" alt="image" src="https://github.com/user-attachments/assets/c900245b-6540-468c-a13b-f09fc716b35a" />
+
+*En SW3:
+
+<img width="205" height="335" alt="image" src="https://github.com/user-attachments/assets/b24f4b9d-e209-4645-b3f2-eaa867517925" />
+
+* En SW4:
+
+<img width="259" height="365" alt="image" src="https://github.com/user-attachments/assets/a47a490c-9973-447e-9a67-3b7d077826a7" />
+
+* En SW5:
+
+<img width="250" height="355" alt="image" src="https://github.com/user-attachments/assets/2d92afa9-241f-4055-954c-10d9a7bc0664" />
+
 
 
