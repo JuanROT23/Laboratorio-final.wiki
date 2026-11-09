@@ -95,7 +95,12 @@ Inspeccionamos la PDU en tránsito sobre el enrutador del proveedor ISP_ESP:
 
 <img width="580" height="585" alt="image" src="https://github.com/user-attachments/assets/718edfc9-f87d-4ca1-8a09-f10c09a0fd3d" />
 
-Con esto verificamos lo siguiente:
+Con esto verificamos la operatividad del tunel y la seguridad de la infraestructura:
+
+
+* Con el encabezado evidenciamos la criptografía aplicada usando cifrado simetrico con AES-256, respaldadas por el identificador de seguridad 343492053 y la secuancia anti repeticion.
+
+* La información del túnel viaja dentro del ENCRYPTED DATA, haciendo que ningun intermediario de la red publica acceda a las direcciones internas o el contenido de las comunicaciones entre Bogotá y Madrid
 
 
 
