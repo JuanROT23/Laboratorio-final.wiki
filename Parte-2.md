@@ -112,14 +112,23 @@ Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o c
 RTA/: 
 
 Enlaces Troncales (IEEE 802.1Q):
+
 •	Enlaces inter-switch de Capa 2: Entre SW1 y SW2/SW3 en Bogotá; entre Multilayer Switch y SW4/SW5 en Madrid. 
+
 •	Enlace hacia el router en Bogotá: Interfaz fa0/1 de R1_BOG conectada a gi0/1 de SW1 
+
 Enrutamiento IPv4 en Internet WAN (EIGRP y OSPFv2):
+
 •	EIGRP (AS 5): En las interfaces seriales de ISP_BOG (s0/3/0), ISP_NET (s0/3/0 y s0/3/1) e ISP_ESP (s0/3/1). 
-•	OSPFv2 (Área 0): En las interfaces seriales de ISP_FL (s0/3/1, s0/1/0, s0/3/0), ISP_BOG (s0/3/1), ISP_ESP (s0/3/0) e ISP_NET (s0/2/0). 
+
+•	OSPFv2 (Área 0): En las interfaces seriales de ISP_FL (s0/3/1, s0/1/0, s0/3/0), ISP_BOG (s0/3/1), ISP_ESP (s0/3/0) e ISP_NET (s0/2/0).
+ 
 Redistribución entre protocolos IPv4:
+
 •	Exclusivamente en los routers de frontera del ISP: ISP_BOG e ISP_ESP, inyectando OSPF dentro de EIGRP (redistribute ospf 1 metric 1544 2000 255 1 1500) y EIGRP dentro de OSPF (redistribute eigrp 5 subnets). 
+
 Enrutamiento IPv6 Corporativo (EIGRPv6):
+
 •	Se configuró EIGRPv6 (AS 55) en la interfaz virtual del túnel (tunnel0) en R1_BOG y R2_ESP, en las subinterfaces y DMZ de R1_BOG, en la interfaz fa0/0 de R2_ESP y en las SVIs (vlan 51, 52, 53) y puerto enrutado gi1/0/1 del Multilayer Switch. 
 
 
