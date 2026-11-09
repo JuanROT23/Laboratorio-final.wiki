@@ -207,6 +207,15 @@ Acá podemos observar cómo si está entregando los valores completos de DNS y n
 De misma manera los dispositivos de la red de madrid reciben su dirección y la información
 DNS
 
+**¿Qué método(s) de asignación se debe(n) configurar? ¿En qué terminales se deben configurar los servicios requeridos?**
+
+RTA/:
+
+Se configuró el mecanismo híbrido SLAAC y DHCPv6 stateless.Esto permite que los hosts configuren automáticamente su dirección IP global (GUA) y su puerta de enlace predeterminada mediante SLAAC, mientras consultan el servidor DHCPv6 para obtener parámetros adicionales que SLAAC no entrega (servidor DNS y nombre de dominio). Se descartó DHCPv6 con estado (Stateful) debido a limitaciones operativas del simulador Cisco Packet Tracer.
+
+Los terminales donde se configuraron fueron:
+
+* Servidores del servicio DHCPv6 -> En R1_BOG (fa0/1.51 y fa0/1.52) y en el Multilayer Switch (interfaces virtuales SVI vlan 51 y vlan 52 para Madrid).
 
 ***
 
@@ -280,6 +289,19 @@ de madrid.
 <img width="573" height="295" alt="image" src="https://github.com/user-attachments/assets/51536fbe-8bd8-4b16-94b9-c2523fb303c0" />
 <img width="340" height="237" alt="image" src="https://github.com/user-attachments/assets/a4ea00b2-7976-4e23-8e75-d42430b6ed86" />
 
+**El Departamento de Tecnología le solicitó los siguientes filtros de paquetes: Todos los usuarios de laIntranet Bogotá acceden a la página web alojada en el servidor Web a través del protocolo HTTPs (puerto 443) y no por HTTP (puerto 80), exceptuando los usuarios invitados, que acceden por el puerto 80. Los usuarios invitados que ingresen a la Intranet Madrid deben tener restringido el acceso a la página web por HTTPs (puerto 443) y acceder por HTTP (puerto 80). Finalmente, los usuarios de la empresa en la Intranet Madrid sólo deben acceder al servidor Web por el puerto 443. ¿Qué servicio de red se debe configurar? **
+
+RTA/: 
+
+Se configura el servicio Listas de control de acceso IPv6 con la activacion de los servicios HTTP (puerto TCP 80) y  HTTPS (puerto TCP 443) en el web_Server y resolución de nombres en el servidor DNS con regitros tipo AAAA.
+
+Servicio a configurar: Se debe configurar el servicio de Listas de Control de Acceso IPv6 Extendidas (IPv6 Access Control Lists - ACLs) combinadas con la activación de los servicios HTTP (puerto TCP 80) y HTTPS (puerto TCP 443) en el Servidor Web (Web_Server) y resolución de nombres en el Servidor DNS mediante registros tipo AAAA.
+
+**¿Donde se deben ubicar las ACLs?**
+
+RTA/:
+
+Se deben ubicar lo mas cerca posible al origen del trafico en sentido entrante. Asi, se evita trafico no deseado y que no consuma ancho de banda a lo largo de la red troncal
 
 
 ***
