@@ -25,3 +25,5 @@
 [13] Cisco Networking Academy, "Class CustomBluetoothProcess Reference," Cisco Packet Tracer Tutorials, 2022. [En línea]. Disponible en: https://tutorials.ptnetacad.net/help/default/IpcAPI/class_custom_bluetooth_process.html
 
 [14] Python Software Foundation, "Built-in Functions: dir()," Python 3 Documentation, 2024. [En línea]. Disponible en: https://docs.python.org/3/builtins/functions.html#dir
+
+[15] Cisco Systems, "Cisco Packet Tracer," vers. 8.2.2. [Software de simulación]. San Jose, CA: Cisco Networking Academy, 2023.
