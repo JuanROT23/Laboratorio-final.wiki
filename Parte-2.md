@@ -325,7 +325,7 @@ de madrid.
 <img width="573" height="295" alt="image" src="https://github.com/user-attachments/assets/51536fbe-8bd8-4b16-94b9-c2523fb303c0" />
 <img width="340" height="237" alt="image" src="https://github.com/user-attachments/assets/a4ea00b2-7976-4e23-8e75-d42430b6ed86" />
 
-**El Departamento de Tecnología le solicitó los siguientes filtros de paquetes: Todos los usuarios de laIntranet Bogotá acceden a la página web alojada en el servidor Web a través del protocolo HTTPs (puerto 443) y no por HTTP (puerto 80), exceptuando los usuarios invitados, que acceden por el puerto 80. Los usuarios invitados que ingresen a la Intranet Madrid deben tener restringido el acceso a la página web por HTTPs (puerto 443) y acceder por HTTP (puerto 80). Finalmente, los usuarios de la empresa en la Intranet Madrid sólo deben acceder al servidor Web por el puerto 443. ¿Qué servicio de red se debe configurar? **
+**El Departamento de Tecnología le solicitó los siguientes filtros de paquetes: Todos los usuarios de laIntranet Bogotá acceden a la página web alojada en el servidor Web a través del protocolo HTTPs (puerto 443) y no por HTTP (puerto 80), exceptuando los usuarios invitados, que acceden por el puerto 80. Los usuarios invitados que ingresen a la Intranet Madrid deben tener restringido el acceso a la página web por HTTPs (puerto 443) y acceder por HTTP (puerto 80). Finalmente, los usuarios de la empresa en la Intranet Madrid sólo deben acceder al servidor Web por el puerto 443. ¿Qué servicio de red se debe configurar?**
 
 RTA/: 
 
