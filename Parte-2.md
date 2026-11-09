@@ -300,7 +300,7 @@ import random
 # Identificador del empleado y UUID del beacon (terminan en 5 por el equipo 5)
 EMPLOYEE_ID = "EMP-005"
 BEACON_UUID = "{00000000-0000-0000-0000-000000000005}"
-
+```python
 def main():
     Bluetooth.init()
     Bluetooth.enableBroadcast(True)
@@ -327,13 +327,15 @@ def main():
 
 if __name__ == "__main__":
     main()
-`
+
+```
 
 **B. Código de la Tracker App (PC4 - Bogotá):**
 
 Se ubica en la pestaña programming en el PC4. Aquí, se inicia el servicio bluetooth local para capturar tramas BLE. Se agrega de forma aleatoria un estado de actividad fisica (70% probable para mantener el estado, 30% de cambio a reposo, en movimiento o alta actividad) y luego envia el paquete al tracker relay (2001:1200:EC15:1::12:5000). En caso de caerse la conexión, se reintenta automáticamente cada 5 segundos.
 
-`rom bluetooth import *
+```python
+rom bluetooth import *
 from tcp import *
 from time import *
 import random
@@ -389,13 +391,15 @@ def main():
 
 if __name__ == "__main__":
     main()
-`
+
+
+```
 
 **C. Código del Tracker Relay (Tracker Server - DMZ)**
 
 Acá implementamos dos instancias concurrentes de TCPServer. Se acumula en un bufer el flujo continuo de bytes para delimitar lineas terminadas en /n. Cuando la tracker App remite una linea valida, sel servidor la replica a todos los dashboards activos.
 
-
+```python
 `from tcp import *
 from time import *
 
@@ -458,7 +462,10 @@ def main():
 
 if __name__ == "__main__":
     main()
-`
+
+
+
+```
 
 **D. Código del Tracker Dashboard (PC7 - Madrid):**
 
@@ -552,7 +559,5 @@ if __name__ == "__main__":
 ```
 
 
-```python
 
-```
 
