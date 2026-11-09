@@ -81,4 +81,6 @@ Demostramos que las rutas por defecto corporativas y el enrutamiento interno de 
 
 ### Prueba 3: Verificación del Túnel 6in4 (Encapsulación IPv6 sobre IPv4 en Simulación)
 
-a
+En esta prueba queremos verificar que la técnica de migración Túnel manual IPv6 sobre IPv4 funciona de forma transparente a través del núcleo público de internet.
+
+
