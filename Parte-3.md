@@ -27,3 +27,34 @@ Una vez hecho esto, repetimos el mismo proceso pero en la PC6 para verificar est
 
 
 ***
+
+### Prueba 2: Enrutamiento WAN y Convergencia de Internet (EIGRP / OSPF y Redistribución mutua)
+
+Para esta prueba queremos verificar la convergencia completa del nucelo de transporte IPv4 del proveedor de internet, es decir, para ISP_BOG, ISP_NET, ISP_FL e ISP_ESP. Para esto, debemos comprobar lo siguiente:
+
+* EIGRP mantenga adyacencias activas entre ISP_BOG, ISP_NET e ISP_ESP
+
+* OPSFv2 mantenga adyacencias completas en ISP_FL con sus vecinos
+
+* La redistribución mutua en los routers de frontera (ISP_BOG e ISP_ESP) inyecte las rutas EIGRP en OSPF y las rutas OSPF en EIGRP, permitiendo que cualquier router del ISP alcance todas las subredes de tránsito /30 del bloque `86.106.81.0/24`.   
+
+**A. Verificar adyacencias de vecinos:**
+
+Aplicaremos en modo privilegiado en ISP_BOG -> pestaña CLI los siguientes comandos:
+
+`show ip eigrp neighbors`
+`show ip ospf neighbor`
+
+<img width="626" height="167" alt="image" src="https://github.com/user-attachments/assets/210c9ad7-8bb9-473c-b069-40ff3e1a6c23" />
+
+Verificamos que EIGRP se ve como vecino a ISP_NET (86.106.81.6), y en OSPF a ISP_FL (86.106.81.10) en estado FULL
+
+Haremos lo mismo en el router IPS_ESP:
+
+<img width="632" height="170" alt="image" src="https://github.com/user-attachments/assets/bdcf40cc-f318-4a22-a428-c52679c724b8" />
+
+Asi, confirmamos adyacencia EIGRP con ISP_NET (86.106.81.17) y adyacencia OSPF con ISP_FL (86.106.81.21)
+
+**B. Verificar la Tabla de Enrutamiento y Redistribución**
+
+a
