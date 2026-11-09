@@ -26,4 +26,4 @@
 
 [14] Python Software Foundation, "Built-in Functions: dir()," Python 3 Documentation, 2024. [En línea]. Disponible en: https://docs.python.org/3/builtins/functions.html#dir
 
-[15] Cisco Systems, "Cisco Packet Tracer," vers. 8.2.2. [Software de simulación]. San Jose, CA: Cisco Networking Academy, 2023.
+[15] Cisco Systems, "Cisco Packet Tracer," vers. 8.2.2. [Software de simulación]. San Jose, CA: Cisco Networking Academy, 2023. [En línea]. Disponible en: https://www.netacad.com/courses/packet-tracer
