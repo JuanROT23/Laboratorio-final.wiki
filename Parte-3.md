@@ -83,4 +83,11 @@ Demostramos que las rutas por defecto corporativas y el enrutamiento interno de 
 
 En esta prueba queremos verificar que la técnica de migración Túnel manual IPv6 sobre IPv4 funciona de forma transparente a través del núcleo público de internet.
 
+Para esta prueba generaremos trafico ICMPv6 entre dos terminales de sedes opuestas. Usando el modo simulación de Cisco Packet Traceer, capturaremos el paquete a su paso por un router intermedio del proveedor.
+
+Primero generaremos trafico desde el PC7 hacia la dirección IPv6 del servidor Web Con el modo simulación encendido y con ICMP e ICMPv6 activado:
+
+<img width="542" height="390" alt="image" src="https://github.com/user-attachments/assets/015f6774-a687-4e06-a799-4e77a8ad1ee4" />
+
+
 
