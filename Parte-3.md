@@ -89,5 +89,16 @@ Primero generaremos trafico desde el PC7 hacia la dirección IPv6 del servidor W
 
 <img width="542" height="390" alt="image" src="https://github.com/user-attachments/assets/015f6774-a687-4e06-a799-4e77a8ad1ee4" />
 
+<img width="1682" height="673" alt="image" src="https://github.com/user-attachments/assets/b4342c62-e960-4c78-92a0-70b1e50a1920" />
+
+Inspeccionamos la PDU en tránsito sobre el enrutador del proveedor ISP_ESP:
+
+<img width="580" height="585" alt="image" src="https://github.com/user-attachments/assets/718edfc9-f87d-4ca1-8a09-f10c09a0fd3d" />
+
+Con esto verificamos lo siguiente:
+
+
+
+
 
 
