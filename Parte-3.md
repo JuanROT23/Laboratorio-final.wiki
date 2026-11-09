@@ -214,6 +214,8 @@ A diferencia de otros servicios que usan TCP, SNMP trabaja sobre **UDP** enviand
 
 En esta última prueba evaluamos de principio a fin el recorrido de los paquetes de localización de empleados, desde que se originan por Bluetooth en Bogotá hasta que se visualizan y generan alertas en Madrid, analizando cómo interactúan los sockets TCP, el túnel IPv6 sobre IPv4 y el cifrado IPsec.
 
+***
+
 #### 7.1. Ejecución en tiempo real entre los 4 nodos y generación de alertas
 
 Al iniciar simultáneamente los scripts en los cuatro dispositivos comprobamos la sincronización completa del sistema:
