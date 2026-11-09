@@ -107,6 +107,22 @@ Esto lo hacemos para que el router de Bogotá sepa hacia dónde tiene que ir o c
 <img width="264" height="85" alt="image" src="https://github.com/user-attachments/assets/8d6b6fa7-d348-493f-ac9c-d4b8c8f342bc" />
 
 
+**Enlace “Trunks”, IEEE 802.1q. ¿En qué interfaces se deben configurar OSPF o EIGRP (no RIP), OSPFv2 o EIGRPv6 (no RIPng), y redistribución entre protocolos?.**
+
+RTA/: 
+
+Enlaces Troncales (IEEE 802.1Q):
+•	Enlaces inter-switch de Capa 2: Entre SW1 y SW2/SW3 en Bogotá; entre Multilayer Switch y SW4/SW5 en Madrid. 
+•	Enlace hacia el router en Bogotá: Interfaz fa0/1 de R1_BOG conectada a gi0/1 de SW1 
+Enrutamiento IPv4 en Internet WAN (EIGRP y OSPFv2):
+•	EIGRP (AS 5): En las interfaces seriales de ISP_BOG (s0/3/0), ISP_NET (s0/3/0 y s0/3/1) e ISP_ESP (s0/3/1). 
+•	OSPFv2 (Área 0): En las interfaces seriales de ISP_FL (s0/3/1, s0/1/0, s0/3/0), ISP_BOG (s0/3/1), ISP_ESP (s0/3/0) e ISP_NET (s0/2/0). 
+Redistribución entre protocolos IPv4:
+•	Exclusivamente en los routers de frontera del ISP: ISP_BOG e ISP_ESP, inyectando OSPF dentro de EIGRP (redistribute ospf 1 metric 1544 2000 255 1 1500) y EIGRP dentro de OSPF (redistribute eigrp 5 subnets). 
+Enrutamiento IPv6 Corporativo (EIGRPv6):
+•	Se configuró EIGRPv6 (AS 55) en la interfaz virtual del túnel (tunnel0) en R1_BOG y R2_ESP, en las subinterfaces y DMZ de R1_BOG, en la interfaz fa0/0 de R2_ESP y en las SVIs (vlan 51, 52, 53) y puerto enrutado gi1/0/1 del Multilayer Switch. 
+
+
 ***
 
 ### 2.4 Configuracion de capa 2: VLANs, enlaces troncales y puertos de acceso
@@ -217,6 +233,12 @@ Los terminales donde se configuraron fueron:
 
 * Servidores del servicio DHCPv6 -> En R1_BOG (fa0/1.51 y fa0/1.52) y en el Multilayer Switch (interfaces virtuales SVI vlan 51 y vlan 52 para Madrid).
 
+**¿Cómo se gestiona el nombre de dominio personalizado y qué formato debe tener?**
+
+RTA/:
+
+mediante el servicio DNS alojado en DNS_Server (2001:1200:EC15:1::11). Se debe crear un registro de recurso tipo AAAA Record que vincule el nombre de dominio con la dirección IPv6 del Servidor Web (2001:1200:EC15:1::10). Para nuestro caso en este proyecto final, el formato asignado correspondió a: jebmlfbpjdor.net
+
 ***
 
 ### 2.7. Migración IPv6 sobre IPv4 y Enrutamiento Corporativo
@@ -243,6 +265,11 @@ Con las configuraciones anteriores, ahora podemos evidenciar que el flujo de men
 
 <img width="591" height="591" alt="image" src="https://github.com/user-attachments/assets/64db8eff-c621-4b0d-9d10-c145b5fd5640" />
 
+**¿Qué servicio(s) de migración se debe(n) implementar para permitir el acceso al servidor Web instalado en el DMZ configurado completamente en IPv6 a través de INTERNET en IPv4?**
+
+RTA/:
+
+Se implementa Túnel Manual IPv6 sobre IPv4, configurando el modo de encapsulación tunnel mode ipv6ip. Este mecanismo toma el paquete original IPv6 y le antepone una cabecera IPv4 pública, permitiendo que el tráfico IPv6 atraviese la nube WAN de Internet sin requerir que los enrutadores intermedios del proveedor entiendan o enruten IPv6.
 
 ***
 
@@ -303,6 +330,12 @@ RTA/:
 
 Se deben ubicar lo mas cerca posible al origen del trafico en sentido entrante. Asi, se evita trafico no deseado y que no consuma ancho de banda a lo largo de la red troncal
 
+
+**¿Qué servicio debe configurar para denegar el uso de SNMP a las demás VLANs?**
+
+RTA/:
+
+Se debe configurar el servicio IPv6 ACLs mediante reglas que hagan coincidir y descarten el tráfico del protocolo de transporte UDP en el puerto 161 (SNMP)
 
 ***
 
