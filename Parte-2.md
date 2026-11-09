@@ -291,8 +291,8 @@ Diseñamos un sistema de localización en interiores y telemetría de los emplea
 **A. Código del Beacon BLE (Dispositivo Empleado):**
 
 Se ubica en la pestaña Programming en el Beacon. Aqui, generamos un identificador institucional (EMP-005), definimos unas coordenadas base (50, 50) y variamos la posicion cada segundo en pasos maximos de 5 o -5 metros teniendo en cuenta los limites del edificio. [11][12][13][14]
-
-`from physical import *
+```python
+from physical import *
 from bluetooth import *
 from time import *
 import random
@@ -300,7 +300,7 @@ import random
 # Identificador del empleado y UUID del beacon (terminan en 5 por el equipo 5)
 EMPLOYEE_ID = "EMP-005"
 BEACON_UUID = "{00000000-0000-0000-0000-000000000005}"
-```python
+
 def main():
     Bluetooth.init()
     Bluetooth.enableBroadcast(True)
