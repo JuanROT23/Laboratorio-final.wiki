@@ -57,4 +57,22 @@ Asi, confirmamos adyacencia EIGRP con ISP_NET (86.106.81.17) y adyacencia OSPF c
 
 **B. Verificar la Tabla de Enrutamiento y Redistribución**
 
-a
+Ejecutaremos `show ip route` en ISP_BOG y ISP_ESP.
+
+ISP_BOG:
+
+<img width="622" height="183" alt="image" src="https://github.com/user-attachments/assets/55987e49-5d53-47be-b871-73caa009ecb7" />
+
+ISP_ESP:
+
+<img width="620" height="182" alt="image" src="https://github.com/user-attachments/assets/5b8ef0a5-943b-42cc-b449-95ee05fb2370" />
+
+Validamos que conoce toda la malla 86.106.81.0/24, en particular la red 86.106.81.0/30 del extremo opuesto (Bogotá)
+
+**C. Prueba de Conectividad Extremo a Extremo en la WAN IPv4**
+
+Para esta prueba, ejecutaremos `ping 86.106.81.26` desde la CLI de R1_BOG para la interfaz serial publica de R2_ESP:
+
+<img width="602" height="102" alt="image" src="https://github.com/user-attachments/assets/54746c64-aa89-4333-b1cf-58fe8a8bac26" />
+
+Demostramos que las rutas por defecto corporativas y el enrutamiento interno de los ISPs entregan el trafico sin perdidas.
