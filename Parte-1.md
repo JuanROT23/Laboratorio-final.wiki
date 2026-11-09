@@ -62,13 +62,13 @@ Como somos el Equipo 5, reemplazamos $X = 5$ en el bloque de Internet $86.106.76
 
 #### Tabla de subneteo IPv4 para enlaces WAN
 Subred | Enlace Serial | Red /30 | IPs Útiles | Broadcast
-1 | R1_BOG a ISP_BOG | 86.106.81.0/30 | .1 a .2 | 86.106.81.3
-2 | ISP_BOG a ISP_NET | 86.106.81.4/30 | .5 a .6 | 86.106.81.7
-3 | ISP_BOG a ISP_FL | 86.106.81.8/30 | .9 a .10 | 86.106.81.11
-4 | ISP_NET a ISP_FL | 86.106.81.12/30 | .13 a .14 | 86.106.81.15
-5 | ISP_NET a ISP_ESP | 86.106.81.16/30 | .17 a .18 | 86.106.81.19
-6 | ISP_FL a ISP_ESP | 86.106.81.20/30 | .21 a .22 | 86.106.81.23
-7 | ISP_ESP a R2_ESP | 86.106.81.24/30 | .25 a .26
+* 1 | R1_BOG a ISP_BOG | 86.106.81.0/30 | .1 a .2 | 86.106.81.3
+* 2 | ISP_BOG a ISP_NET | 86.106.81.4/30 | .5 a .6 | 86.106.81.7
+* 3 | ISP_BOG a ISP_FL | 86.106.81.8/30 | .9 a .10 | 86.106.81.11
+* 4 | ISP_NET a ISP_FL | 86.106.81.12/30 | .13 a .14 | 86.106.81.15
+* 5 | ISP_NET a ISP_ESP | 86.106.81.16/30 | .17 a .18 | 86.106.81.19
+* 6 | ISP_FL a ISP_ESP | 86.106.81.20/30 | .21 a .22 | 86.106.81.23
+* 7 | ISP_ESP a R2_ESP | 86.106.81.24/30 | .25 a .26
 
 En la tabla anterior se muestran las 7 subredes /30 consecutivas que sacamos del bloque 86.106.81.0/24 junto con su rango de direcciones utilizables y dirección de broadcast.
 
@@ -76,15 +76,15 @@ Para IPv6, reemplazamos $X = 5$ en los bloques /48 entregados en el mapa de la t
 
 #### Tabla de subredes IPv6 corporativas
 Sede o Zona | Prefijo Base /48 | Subred /64 | Uso o VLAN | Gateway
-Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:51::/64 | VLAN 51 Guest | ::1 (FE80::1)
-Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:52::/64 | VLAN 52 Internal | ::1 (FE80::1)
-Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:53::/64 | VLAN 53 Server/Print | ::1 (FE80::1)
-DMZ | 2001:1200:EC15::/48 | 2001:1200:EC15:1::/64 | Servidores DMZ | ::1 (FE80::1)
-Túnel WAN | 2001:1200:EC15::/48 | 2001:1200:EC15:FF::/64 | Tunnel0 BOG-MAD | ::1 y ::2
-Enlace MAD | 2001:1200:ED25::/48 | 2001:1200:ED25:1::/64 | R2_ESP a MLSW | ::1 y ::2
-Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:51::/64 | VLAN 51 Guest | ::1 (FE80::1)
-Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:52::/64 | VLAN 52 Internal | ::1 (FE80::1)
-Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:53::/64 | VLAN 53 Server/Print | ::1 (FE80::1)
+* Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:51::/64 | VLAN 51 Guest | ::1 (FE80::1)
+* Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:52::/64 | VLAN 52 Internal | ::1 (FE80::1)
+* Bogotá | 2001:1200:EA15::/48 | 2001:1200:EA15:53::/64 | VLAN 53 Server/Print | ::1 (FE80::1)
+* DMZ | 2001:1200:EC15::/48 | 2001:1200:EC15:1::/64 | Servidores DMZ | ::1 (FE80::1)
+* Túnel WAN | 2001:1200:EC15::/48 | 2001:1200:EC15:FF::/64 | Tunnel0 BOG-MAD | ::1 y ::2
+* Enlace MAD | 2001:1200:ED25::/48 | 2001:1200:ED25:1::/64 | R2_ESP a MLSW | ::1 y ::2
+* Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:51::/64 | VLAN 51 Guest | ::1 (FE80::1)
+* Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:52::/64 | VLAN 52 Internal | ::1 (FE80::1)
+* Madrid | 2001:1200:EB25::/48 | 2001:1200:EB25:53::/64 | VLAN 53 Server/Print | ::1 (FE80::1)
 
 En las subredes de usuario configuramos además la dirección link-local FE80::1 en el router y en el switch multicapa para que todas las VLANs tengan una puerta de enlace corta y fácil de verificar.
 
