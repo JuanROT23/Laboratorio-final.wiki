@@ -103,7 +103,40 @@ Con esto verificamos la operatividad del tunel y la seguridad de la infraestruct
 * La información del túnel viaja dentro del ENCRYPTED DATA, haciendo que ningun intermediario de la red publica acceda a las direcciones internas o el contenido de las comunicaciones entre Bogotá y Madrid
 
 
+***
+
+### Prueba 4: Resolución de Nombres (DNS) y Acceso Web Diferenciado (HTTP vs. HTTPS) con Filtros ACL
+
+En esta prueba queremos validar el funcionamiento del servicio DNS (resolucion de nombres) y la efectividad de las listas de control de acceso (ACLs) aplicadas para el trafico hacia el servidor web. 
+
+¿Qué se debe observar?:
+
+* Al escribir la URL `jebmlfbpjdor.net` en el navegador de cualquier PC, el servidor DNS (2001:1200:EC15:1::11) resuelve el registro AAAA devolviendo la dirección IPv6 del servidor web.
+
+**Para el control de Acceso por Sede y VLAN:**
+
+* Intranet Madrid / VLAN 51 Guest (PC5): Debe permitir el acceso web por HTTP (puerto 80), pero la ACL ACL_GUEST_WEB debe bloquear el acceso por HTTPS (puerto 443) generando Request Timeout.
+
+* Intranet Madrid / VLAN 52 Internal (PC6): La ACL ACL_EMPRESA_WEB debe permitir el acceso seguro por HTTPS (puerto 443) y bloquear el acceso inseguro por HTTP (puerto 80).
+
+* Intranet Bogotá / VLAN 51 Guest (PC1): Debe acceder únicamente por HTTP (puerto 80); el acceso por HTTPS (puerto 443) debe ser denegado por la ACL local.
+
+* Intranet Bogotá / VLAN 52 Internal (PC2): Debe acceder por HTTPS (puerto 443) hacia la web personalizada.
 
 
+
+Para la resolucion del DNS con las ACLs esto, probaremos desde la PC5 (VLAN 51 Guest - Madrid). Primero en el web browser escribiremos `http://jebmlfbpjdor.net`, Con esto obtenemos "Welcome to Cisco Packet Tracer. This is our final lab. We are the team number 5"
+
+<img width="1195" height="436" alt="image" src="https://github.com/user-attachments/assets/79f2cc91-d100-4a30-8100-56ed0eb3df94" />
+
+Ahora, en el mismo navegador cambiaremos la URL a `https://jebmlfbpjdor.net`. Debemos obtener el mensaje Request Timeout, confirmando que la ACL bloqueo el puerto 443
+
+<img width="1193" height="363" alt="image" src="https://github.com/user-attachments/assets/5eb26445-b25b-49d0-ae7f-ffb2f490b70f" />
+
+Ahora probaremos desde la PC6 realizando el mismo proceso. La diferencia es que en este PC si es posible resolver la peticion HTTPs pues la ACLs lo permite:
+
+<img width="1187" height="451" alt="image" src="https://github.com/user-attachments/assets/1f082c40-e1ca-446b-8101-2c5688c26a33" />
+
+<img width="1197" height="327" alt="image" src="https://github.com/user-attachments/assets/2257ab5f-45d6-458f-894a-c3321ba01bc2" />
 
 
