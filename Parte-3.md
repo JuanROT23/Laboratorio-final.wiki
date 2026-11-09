@@ -76,3 +76,9 @@ Para esta prueba, ejecutaremos `ping 86.106.81.26` desde la CLI de R1_BOG para l
 <img width="602" height="102" alt="image" src="https://github.com/user-attachments/assets/54746c64-aa89-4333-b1cf-58fe8a8bac26" />
 
 Demostramos que las rutas por defecto corporativas y el enrutamiento interno de los ISPs entregan el trafico sin perdidas.
+
+***
+
+### Prueba 3: Verificación del Túnel 6in4 (Encapsulación IPv6 sobre IPv4 en Simulación)
+
+a
