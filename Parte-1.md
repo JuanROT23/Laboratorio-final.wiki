@@ -90,37 +90,37 @@ En las subredes de usuario configuramos además la dirección link-local FE80::1
 
 #### Tabla general de direccionamiento de la red
 Dispositivo | Interfaz | Dirección IP / Prefijo | Gateway | Conexión o Rol
-R1_BOG | s0/3/0 | 86.106.81.1/30 | 86.106.81.2 | DTE a ISP_BOG
-R1_BOG | fa0/0 | 2001:1200:EC15:1::1/64 | N/A | Gateway DMZ
-R1_BOG | fa0/1.51 | 2001:1200:EA15:51::1/64 | N/A | GW BOG VLAN 51
-R1_BOG | fa0/1.52 | 2001:1200:EA15:52::1/64 | N/A | GW BOG VLAN 52
-R1_BOG | fa0/1.53 | 2001:1200:EA15:53::1/64 | N/A | GW BOG VLAN 53
-R1_BOG | Tunnel0 | 2001:1200:EC15:FF::1/64 | N/A | Túnel a R2_ESP
-ISP_BOG | s0/1/0 | 86.106.81.2/30 | N/A | DCE a R1_BOG
-ISP_BOG | s0/3/0 | 86.106.81.5/30 | N/A | DCE a ISP_NET
-ISP_BOG | s0/3/1 | 86.106.81.9/30 | N/A | DCE a ISP_FL
-ISP_NET | s0/3/0 | 86.106.81.6/30 | N/A | DTE a ISP_BOG
-ISP_NET | s0/2/0 | 86.106.81.13/30 | N/A | DCE a ISP_FL
-ISP_NET | s0/3/1 | 86.106.81.17/30 | N/A | DCE a ISP_ESP
-ISP_FL | s0/3/1 | 86.106.81.10/30 | N/A | DTE a ISP_BOG
-ISP_FL | s0/1/0 | 86.106.81.14/30 | N/A | DTE a ISP_NET
-ISP_FL | s0/3/0 | 86.106.81.21/30 | N/A | DCE a ISP_ESP
-ISP_ESP | s0/3/1 | 86.106.81.18/30 | N/A | DTE a ISP_NET
-ISP_ESP | s0/3/0 | 86.106.81.22/30 | N/A | DTE a ISP_FL
-ISP_ESP | s0/1/0 | 86.106.81.25/30 | N/A | DCE a R2_ESP
-R2_ESP | s0/3/0 | 86.106.81.26/30 | 86.106.81.25 | DTE a ISP_ESP
-R2_ESP | fa0/0 | 2001:1200:ED25:1::1/64 | N/A | Enlace a MLSW
-R2_ESP | Tunnel0 | 2001:1200:EC15:FF::2/64 | N/A | Túnel a R1_BOG
-MLSW 3650 | gi1/0/1 | 2001:1200:ED25:1::2/64 | N/A | Enlace a R2_ESP
-MLSW 3650 | Vlan51 | 2001:1200:EB25:51::1/64 | N/A | GW MAD VLAN 51
-MLSW 3650 | Vlan52 | 2001:1200:EB25:52::1/64 | N/A | GW MAD VLAN 52
-MLSW 3650 | Vlan53 | 2001:1200:EB25:53::1/64 | N/A | GW MAD VLAN 53
-Web_Server | fa0 | 2001:1200:EC15:1::10/64 | FE80::1 | Servidor Web DMZ
-DNS_Server | fa0 | 2001:1200:EC15:1::11/64 | FE80::1 | Servidor DNS DMZ
-Tracker_Server | fa0 | 2001:1200:EC15:1::12/64 | FE80::1 | Tracker Relay DMZ
-PC1 y PC3 | fa0 | SLAAC (EA15:51::/64) | FE80::1 | BOG VLAN 51 Guest
-PC2 y PC4 | fa0 | SLAAC (EA15:52::/64) | FE80::1 | BOG VLAN 52 Int
-PC5 y PC8 | fa0 | SLAAC (EB25:51::/64) | FE80::1 | MAD VLAN 51 Guest
-PC6 y PC7 | fa0 | SLAAC (EB25:52::/64) | FE80::1 | MAD VLAN 52 Int
+* R1_BOG | s0/3/0 | 86.106.81.1/30 | 86.106.81.2 | DTE a ISP_BOG
+* R1_BOG | fa0/0 | 2001:1200:EC15:1::1/64 | N/A | Gateway DMZ
+* R1_BOG | fa0/1.51 | 2001:1200:EA15:51::1/64 | N/A | GW BOG VLAN 51
+* R1_BOG | fa0/1.52 | 2001:1200:EA15:52::1/64 | N/A | GW BOG VLAN 52
+* R1_BOG | fa0/1.53 | 2001:1200:EA15:53::1/64 | N/A | GW BOG VLAN 53
+* R1_BOG | Tunnel0 | 2001:1200:EC15:FF::1/64 | N/A | Túnel a R2_ESP
+* ISP_BOG | s0/1/0 | 86.106.81.2/30 | N/A | DCE a R1_BOG
+* ISP_BOG | s0/3/0 | 86.106.81.5/30 | N/A | DCE a ISP_NET
+* ISP_BOG | s0/3/1 | 86.106.81.9/30 | N/A | DCE a ISP_FL
+* ISP_NET | s0/3/0 | 86.106.81.6/30 | N/A | DTE a ISP_BOG
+* ISP_NET | s0/2/0 | 86.106.81.13/30 | N/A | DCE a ISP_FL
+* ISP_NET | s0/3/1 | 86.106.81.17/30 | N/A | DCE a ISP_ESP
+* ISP_FL | s0/3/1 | 86.106.81.10/30 | N/A | DTE a ISP_BOG
+* ISP_FL | s0/1/0 | 86.106.81.14/30 | N/A | DTE a ISP_NET
+* ISP_FL | s0/3/0 | 86.106.81.21/30 | N/A | DCE a ISP_ESP
+* ISP_ESP | s0/3/1 | 86.106.81.18/30 | N/A | DTE a ISP_NET
+* ISP_ESP | s0/3/0 | 86.106.81.22/30 | N/A | DTE a ISP_FL
+* ISP_ESP | s0/1/0 | 86.106.81.25/30 | N/A | DCE a R2_ESP
+* R2_ESP | s0/3/0 | 86.106.81.26/30 | 86.106.81.25 | DTE a ISP_ESP
+* R2_ESP | fa0/0 | 2001:1200:ED25:1::1/64 | N/A | Enlace a MLSW
+* R2_ESP | Tunnel0 | 2001:1200:EC15:FF::2/64 | N/A | Túnel a R1_BOG
+* MLSW 3650 | gi1/0/1 | 2001:1200:ED25:1::2/64 | N/A | Enlace a R2_ESP
+* MLSW 3650 | Vlan51 | 2001:1200:EB25:51::1/64 | N/A | GW MAD VLAN 51
+* MLSW 3650 | Vlan52 | 2001:1200:EB25:52::1/64 | N/A | GW MAD VLAN 52
+* MLSW 3650 | Vlan53 | 2001:1200:EB25:53::1/64 | N/A | GW MAD VLAN 53
+* Web_Server | fa0 | 2001:1200:EC15:1::10/64 | FE80::1 | Servidor Web DMZ
+* DNS_Server | fa0 | 2001:1200:EC15:1::11/64 | FE80::1 | Servidor DNS DMZ
+* Tracker_Server | fa0 | 2001:1200:EC15:1::12/64 | FE80::1 | Tracker Relay DMZ
+* PC1 y PC3 | fa0 | SLAAC (EA15:51::/64) | FE80::1 | BOG VLAN 51 Guest
+* PC2 y PC4 | fa0 | SLAAC (EA15:52::/64) | FE80::1 | BOG VLAN 52 Int
+* PC5 y PC8 | fa0 | SLAAC (EB25:51::/64) | FE80::1 | MAD VLAN 51 Guest
+* PC6 y PC7 | fa0 | SLAAC (EB25:52::/64) | FE80::1 | MAD VLAN 52 Int
 
 Todos los PCs e impresoras de Bogotá y Madrid reciben automáticamente el servidor DNS 2001:1200:EC15:1::11 y el dominio jebmlfbpjdor.net mediante el pool DHCPv6 sin estado.
