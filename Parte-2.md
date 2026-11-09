@@ -466,6 +466,8 @@ Se ubica en la pestaña de programming en la PC7. En este se conecta el relay en
 * Si el empleado pasa de en reposo a alta actividad de forma repentina.
 * Monitorea la estancia en la zona "Sala de servidores" (coordenadas 40≤X≤60, 40≤Y≤60). Si permanece mas de 60 segs continuos, dispara una alerta de seguridad
 
+```python
+
 from tcp import *
 from time import *
 
@@ -545,4 +547,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+```
+
+
+```python
+
+```
 
