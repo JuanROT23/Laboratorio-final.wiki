@@ -210,11 +210,11 @@ A diferencia de otros servicios que usan TCP, SNMP trabaja sobre **UDP** enviand
 
 <img width="1024" height="722" alt="Screenshot 2026-11-08 235107" src="https://github.com/user-attachments/assets/2d1351b2-9736-4c00-aa36-903a32458146" />
 
+***
+
 ### Prueba 7: Flujo Bidireccional de la Solución IoT (Beacon BLE → Tracker App → Relay → Dashboard)
 
 En esta última prueba evaluamos de principio a fin el recorrido de los paquetes de localización de empleados, desde que se originan por Bluetooth en Bogotá hasta que se visualizan y generan alertas en Madrid, analizando cómo interactúan los sockets TCP, el túnel IPv6 sobre IPv4 y el cifrado IPsec.
-
-***
 
 #### 7.1. Ejecución en tiempo real entre los 4 nodos y generación de alertas
 
