@@ -139,4 +139,20 @@ Ahora probaremos desde la PC6 realizando el mismo proceso. La diferencia es que 
 
 <img width="1197" height="327" alt="image" src="https://github.com/user-attachments/assets/2257ab5f-45d6-458f-894a-c3321ba01bc2" />
 
+### Prueba 5: Resolución de Nombres y Servicio Web (HTTP vs. HTTPS con Filtros ACL por Sede)
 
+En esta prueba validamos que el servidor DNS de la DMZ resuelva correctamente nuestro dominio corporativo `jebmlfbpjdor.net` mediante su registro IPv6 (tipo AAAA) hacia la dirección `2001:1200:EC15:1::10`, y comprobamos que las listas de control de acceso (`ACL_GUEST_WEB` y `ACL_EMPRESA_WEB`) filtren los puertos 80 (HTTP) y 443 (HTTPS) según el rol de cada usuario en Bogotá y Madrid.
+
+<img width="702" height="587" alt="dns" src="https://github.com/user-attachments/assets/86dc99e3-a1eb-4432-b28a-960d056e9672" />
+
+#### 5.1. Validación en la Intranet Bogotá (PC1 vs. PC2)
+
+* **Usuario Invitado (PC1 - VLAN 51 Guest):** Al ingresar desde el navegador a `http://jebmlfbpjdor.net` (puerto 80), el DNS traduce el dominio y el router `R1_BOG` permite el paso hacia la DMZ mostrando la página de nuestro Equipo 5. Sin embargo, al intentar entrar con `https://jebmlfbpjdor.net` (puerto 443), la subinterfaz `fa0/1.51` aplica la regla `deny tcp any host 2001:1200:EC15:1::10 eq 443` de la lista `ACL_GUEST_WEB` y bloquea la petición mostrando *Request Timeout*.
+
+<img width="702" height="587" alt="pc1 http" src="https://github.com/user-attachments/assets/623e8f52-cb8c-4f2c-8247-5a91ac8f56c2" />
+
+<img width="702" height="587" alt="pc1 https" src="https://github.com/user-attachments/assets/b4b5019a-c2d6-4a9b-895d-73baf6de9ad4" />
+
+* **Usuario Corporativo (PC2 - VLAN 52 Internal):** Al revés que en la red de invitados, cuando entramos desde `PC2` usando el protocolo seguro `https://jebmlfbpjdor.net` (puerto 443), la página carga sin inconvenientes. Si intentamos entrar por texto plano con `http://jebmlfbpjdor.net` (puerto 80), la lista `ACL_EMPRESA_WEB` en `fa0/1.52` descarta los paquetes para obligar a los empleados a navegar de forma cifrada.
+
+<img width="702" height="594" alt="pc2 https" src="https://github.com/user-attachments/assets/aac29fad-d303-4698-b41f-9109024915fb" />
