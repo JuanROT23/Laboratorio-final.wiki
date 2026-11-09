@@ -145,6 +145,8 @@ En esta prueba validamos que el servidor DNS de la DMZ resuelva correctamente nu
 
 <img width="702" height="587" alt="dns" src="https://github.com/user-attachments/assets/86dc99e3-a1eb-4432-b28a-960d056e9672" />
 
+***
+
 #### 5.1. Validación en la Intranet Bogotá (PC1 vs. PC2)
 
 * **Usuario Invitado (PC1 - VLAN 51 Guest):** Al ingresar desde el navegador a `http://jebmlfbpjdor.net` (puerto 80), el DNS traduce el dominio y el router `R1_BOG` permite el paso hacia la DMZ mostrando la página de nuestro Equipo 5. Sin embargo, al intentar entrar con `https://jebmlfbpjdor.net` (puerto 443), la subinterfaz `fa0/1.51` aplica la regla `deny tcp any host 2001:1200:EC15:1::10 eq 443` de la lista `ACL_GUEST_WEB` y bloquea la petición mostrando *Request Timeout*.
@@ -156,3 +158,87 @@ En esta prueba validamos que el servidor DNS de la DMZ resuelva correctamente nu
 * **Usuario Corporativo (PC2 - VLAN 52 Internal):** Al revés que en la red de invitados, cuando entramos desde `PC2` usando el protocolo seguro `https://jebmlfbpjdor.net` (puerto 443), la página carga sin inconvenientes. Si intentamos entrar por texto plano con `http://jebmlfbpjdor.net` (puerto 80), la lista `ACL_EMPRESA_WEB` en `fa0/1.52` descarta los paquetes para obligar a los empleados a navegar de forma cifrada.
 
 <img width="702" height="594" alt="pc2 https" src="https://github.com/user-attachments/assets/aac29fad-d303-4698-b41f-9109024915fb" />
+
+#### 5.2. Validación en la Intranet Madrid (PC5 vs. PC6)
+
+En la sede de Madrid las ACLs están aplicadas en las interfaces virtuales (SVI) del **Multilayer Switch 3650**, filtrando los paquetes antes de que salgan hacia `R2_ESP` y el túnel WAN:
+* **Usuario Invitado (PC5 - VLAN 51 Guest):** Al probar `https://jebmlfbpjdor.net` (puerto 443), la interfaz `vlan51` bloquea la solicitud devolviendo *Request Timeout*, mientras que por `http://jebmlfbpjdor.net` (puerto 80) el tráfico cruza el túnel IPsec hasta la DMZ en Bogotá y carga la página web.
+
+<img width="702" height="594" alt="pc5 https" src="https://github.com/user-attachments/assets/31d535db-fe85-4176-8d8d-fc36b81683a3" />
+
+<img width="702" height="594" alt="pc5 http" src="https://github.com/user-attachments/assets/aa0cceae-1b73-4e00-824d-0e53029ea446" />
+
+* **Usuario Corporativo (PC6 - VLAN 52 Internal):** Desde `PC6` comprobamos que el acceso por `https://jebmlfbpjdor.net` (puerto 443) funciona correctamente a través del túnel intercontinental, mientras que el puerto 80 queda restringido en la entrada de la `vlan52`.
+
+<img width="702" height="594" alt="pc6 https" src="https://github.com/user-attachments/assets/009b2d46-92da-4fcb-ab4d-5b102ae7be63" />
+
+***
+
+### Prueba 6: Gestión SNMP y Restricción por Listas de Acceso (Operaciones Get/Set válidas vs. denegadas)
+
+Para verificar la gestión de red utilizamos el *MIB Browser* consultando y modificando la variable **sysName** (OID `.1.3.6.1.2.1.1.5.0`), que almacena el nombre de host del router dentro de la rama `mib-2 -> system`.
+
+#### 6.1. Flujo bidireccional de paquetes SNMP en el Simulador
+
+A diferencia de otros servicios que usan TCP, SNMP trabaja sobre **UDP** enviando las peticiones al **puerto 161** del dispositivo gestionado. Al activar el modo **Simulation** con el filtro **SNMP** en Packet Tracer, comprobamos el intercambio bidireccional:
+
+1. **Solicitud (Ida):** Cuando un PC de la VLAN 52 (Internal) ejecuta un comando `Get` o `Set`, genera una PDU SNMP con la comunidad correspondiente (`lecturaBOG`/`escrituraBOG` o `lecturaMAD`/`escrituraMAD`) y el OID `.1.3.6.1.2.1.1.5.0`. Este mensaje se encapsula en Capa 4 dentro de un datagrama UDP con puerto destino **161** y viaja hacia la IP del router de su sede.
+
+2. **Respuesta (Vuelta):** Una vez que el paquete supera la ACL de entrada en la interfaz del gateway, el agente SNMP del router valida los permisos de la comunidad (RO para lectura, RW para escritura), lee o actualiza la variable `sysName` en memoria y responde enviando un paquete UDP **GetResponse** desde el puerto origen **161** de regreso hacia el PC con el valor en formato *OctetString*.
+
+<img width="2559" height="1049" alt="Screenshot 2026-11-08 235739" src="https://github.com/user-attachments/assets/ee122db6-c66f-48eb-9026-626a4c1fec7f" />
+
+#### 6.2. Operaciones válidas vs. denegadas en Bogotá (PC2 vs. PC1)
+* **Gestión permitida desde VLAN 52 Internal (PC2):** Apuntando al gateway `2001:1200:EA15:52::1`, ejecutamos tanto `Get` como `Set` sobre el OID `.1.3.6.1.2.1.1.5.0`. Como la lista `ACL_EMPRESA_WEB` permite el tráfico UDP 161 hacia el propio router de Bogotá, `R1_BOG` responde devolviendo el valor `R1_BOG`.
+* **Gestión bloqueada desde VLAN 51 Guest (PC1):** Al intentar el mismo `Get` desde `PC1`, el paquete es descartado en la entrada de la subinterfaz `fa0/1.51` por la instrucción `deny udp any any eq 161` de `ACL_GUEST_WEB`, generando el mensaje `SNMP request timed out` aunque se ingresen las comunidades correctas.
+
+<img width="1026" height="722" alt="pc2 get" src="https://github.com/user-attachments/assets/e3a72783-d443-4d4d-8d64-245885ef5eaa" />
+
+<img width="1026" height="722" alt="pc2 set" src="https://github.com/user-attachments/assets/9964dcf6-2557-48f2-84ef-434b4b6a3af1" />
+
+<img width="1026" height="720" alt="pc1 error" src="https://github.com/user-attachments/assets/80821da0-174c-4e47-82f2-0b12f73c20d7" />
+
+#### 6.3. Operaciones válidas vs. denegadas en Madrid y bloqueo inter-sede (PC6, PC5 y Túnel)
+
+* **Gestión en Madrid (PC6 vs. PC5):** Desde `PC6` (VLAN 52 Internal) consultamos la interfaz `2001:1200:ED25:1::1` de `R2_ESP` obteniendo respuesta inmediata con el valor `R2_ESP`. En cambio, al lanzar la consulta desde `PC5` (VLAN 51 Guest), el Multilayer Switch filtra el paquete UDP 161 en la entrada de la `vlan51` y la solicitud expira por *timeout*.
+
+* **Bloqueo de gestión cruzada por el túnel:** También verificamos que un empleado de Bogotá (`PC2`) no pueda administrar el router de Madrid apuntando a la dirección del extremo del túnel (`2001:1200:EC15:FF::2`), ya que la regla `deny udp any 2001:1200:EC15::/48 eq 161` en `ACL_EMPRESA_WEB` detiene el paquete en Bogotá.
+
+<img width="1026" height="722" alt="Screenshot 2026-11-08 234847" src="https://github.com/user-attachments/assets/59492b65-b6f0-40fb-9217-3aa18ee1df0b" />
+
+<img width="1027" height="722" alt="Screenshot 2026-11-08 235011" src="https://github.com/user-attachments/assets/35b78ff5-9674-4db7-a3c2-323d45d03d68" />
+
+<img width="1024" height="722" alt="Screenshot 2026-11-08 235107" src="https://github.com/user-attachments/assets/2d1351b2-9736-4c00-aa36-903a32458146" />
+
+### Prueba 7: Flujo Bidireccional de la Solución IoT (Beacon BLE → Tracker App → Relay → Dashboard)
+
+En esta última prueba evaluamos de principio a fin el recorrido de los paquetes de localización de empleados, desde que se originan por Bluetooth en Bogotá hasta que se visualizan y generan alertas en Madrid, analizando cómo interactúan los sockets TCP, el túnel IPv6 sobre IPv4 y el cifrado IPsec.
+
+#### 7.1. Ejecución en tiempo real entre los 4 nodos y generación de alertas
+
+Al iniciar simultáneamente los scripts en los cuatro dispositivos comprobamos la sincronización completa del sistema:
+
+1. El **Beacon Employee** actualiza cada segundo la coordenada $(X, Y)$ dentro del edificio (0 a 100 m) y emite por BLE la cadena `EMP-005;X;Y`.
+
+2. La **Tracker App en PC4** (VLAN 52 de Bogotá) captura la trama Bluetooth, le añade el estado físico (`En reposo`, `En movimiento` o `Alta actividad`) y la transmite por su socket cliente TCP al **puerto 5000** del servidor en la DMZ (`2001:1200:EC15:1::12`).
+
+3. El **Tracker Relay en el Tracker_Server** (DMZ) recibe la línea por el puerto 5000 y la reenvía inmediatamente a través del socket activo en el **puerto 6000** hacia el cliente conectado en Madrid.
+
+4. El **Tracker Dashboard en PC7** (VLAN 52 de Madrid) recibe el flujo desde el puerto 6000, muestra en consola la posición y estado del empleado en tiempo real y dispara las alertas automáticas cuando detecta un paso brusco de `'En reposo'` a `'Alta actividad'` o una permanencia mayor a 60 segundos dentro de la `'Sala de servidores'` ($40 \le X \le 60$, $40 \le Y \le 60$).
+
+<img width="1917" height="1140" alt="4 ejec" src="https://github.com/user-attachments/assets/361f7c2b-cacd-4243-bd60-9f02931baebd" />
+
+#### 7.2. Análisis del flujo bidireccional con el Simulador y Filtros de Packet Tracer
+Al pasar al modo **Simulation** activando los filtros **TCP**, **IoT TCP** e **IPsec**, verificamos por qué el flujo de red es bidireccional en ambos tramos de la topología:
+
+* **Tramo 1 (PC4 Bogotá ↔ Tracker Relay en DMZ - Puerto TCP 5000):** Como la comunicación usa sockets **TCP**, primero se realiza el saludo de tres vías (*SYN*, *SYN+ACK*, *ACK*) entre `PC4` (`2001:1200:EA15:52::/64`) y el `Tracker_Server` (`2001:1200:EC15:1::12:5000`) pasando por `R1_BOG`. Cada segundo, cuando `PC4` envía un paquete con las coordenadas del empleado hacia la DMZ, el `Tracker_Server` responde en sentido inverso enviando un segmento **TCP ACK** de regreso hacia `PC4` para confirmar la recepción sin errores.
+
+* **Tramo 2 (Tracker Relay en DMZ ↔ Tracker Dashboard en PC7 Madrid - Puerto TCP 6000):** Dado que `PC7` obtiene su IP por SLAAC, es `PC7` quien abre la conexión TCP saliente hacia `2001:1200:EC15:1::12:6000`. Cuando el `Tracker_Server` le reenvía cada lectura hacia la subred `2001:1200:EB25:52::/64`, el paquete llega a `R1_BOG`, el cual consulta su tabla de enrutamiento **EIGRPv6 (AS 55)** y lo dirige hacia la interfaz `Tunnel0`.
+
+<img width="486" height="569" alt="Screenshot 2026-11-09 175454" src="https://github.com/user-attachments/assets/b45a99cd-df0b-4afb-bfd0-8714c2805be2" />
+
+* **Doble encapsulación en la WAN (Túnel IPv6ip + VPN IPsec) y confirmación inversa:** Al entrar a `Tunnel0` en `R1_BOG`, el paquete IPv6 original se encapsula dentro de un paquete IPv4 con IP origen `86.106.81.1` e IP destino `86.106.81.26` (protocolo `0x29`), como se observa en la inspección de PDU en `ISP_NET`. Justo antes de salir por la interfaz serial `s0/3/0`, la ACL 110 activa el mapa criptográfico `VPN-MAP` y **IPsec** cifra todo el paquete agregando el encabezado **ESP Header** (protocolo `0x32`, con cifrado AES-256 y autenticación SHA), como se evidencia en la captura sobre `ISP_ESP`. Al llegar a `R2_ESP` en Madrid, el router desencripta la capa ESP, retira el encabezado IPv4 del túnel y entrega el paquete IPv6 al `Multilayer Switch` hasta llegar a `PC7`. Finalmente, la pila de red de `PC7` envía de vuelta su paquete **TCP ACK** hacia `2001:1200:EC15:1::12:6000`, el cual viaja en sentido contrario (Madrid → Túnel IPsec en la WAN → R1_BOG → DMZ), completando el ciclo bidireccional.
+
+<img width="557" height="585" alt="Screenshot 2026-11-09 182307" src="https://github.com/user-attachments/assets/ecea1066-876a-431c-82e7-8ea93f1b9312" />
+
+<img width="486" height="545" alt="Screenshot 2026-11-09 182313" src="https://github.com/user-attachments/assets/7d69203a-3497-4b67-b910-5b00868f7b96" />
