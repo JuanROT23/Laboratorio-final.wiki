@@ -32,27 +32,27 @@ Con este método, cada PC arma su propia dirección IPv6 Global Unicast tomando 
 
 #### Filtros de paquetes, página web y dominio DNS
 
-Para cumplir con las restricciones de acceso al servidor web y de gestión SNMP, configuramos listas de control de acceso (ACLs) IPv6 extendidas. Las ubicamos en la entrada (in) de las puertas de enlace de cada LAN (en las subinterfaces de R1_BOG y en las interfaces VLAN del Multilayer Switch), porque la buena práctica es bloquear el tráfico no deseado lo más cerca posible del origen antes de que consuma ancho de banda en el túnel WAN.
+Para cumplir con las restricciones de acceso al servidor web y de gestión SNMP, configuramos listas de control de acceso (ACLs) IPv6 extendidas [10]. Las ubicamos en la entrada (in) de las puertas de enlace de cada LAN (en las subinterfaces de R1_BOG y en las interfaces VLAN del Multilayer Switch), porque la buena práctica es bloquear el tráfico no deseado lo más cerca posible del origen antes de que consuma ancho de banda en el túnel WAN [9].
 
 Además, personalizamos el archivo index.html en el servidor web de la DMZ con el mensaje de nuestro grupo (Equipo 5) y configuramos el servidor DNS con un registro tipo AAAA (usado para direcciones IPv6 de 128 bits), asociando el dominio de nuestras iniciales jebmlfbpjdor.net a la IP 2001:1200:EC15:1::10.
 
 #### VLANs, enlaces troncales y protocolos de enrutamiento
 
-Para separar el tráfico de invitados, empleados y servidores en los switches de capa 2, creamos las VLANs 51, 52 y 53, y configuramos los enlaces entre switches y hacia los routers como Trunks IEEE 802.1Q, cambiando la VLAN nativa a la 59 por seguridad. En Bogotá resolvimos el enrutamiento inter-VLAN con el método Router-on-a-Stick en la interfaz fa0/1 de R1_BOG, mientras que en Madrid aprovechamos el Multilayer Switch 3650 creando interfaces virtuales SVI para que conmute entre VLANs directamente en capa 3.
+Para separar el tráfico de invitados, empleados y servidores en los switches de capa 2, creamos las VLANs 51, 52 y 53, y configuramos los enlaces entre switches y hacia los routers como Trunks IEEE 802.1Q, cambiando la VLAN nativa a la 59 por seguridad [7]. En Bogotá resolvimos el enrutamiento inter-VLAN con el método Router-on-a-Stick en la interfaz fa0/1 de R1_BOG, mientras que en Madrid aprovechamos el Multilayer Switch 3650 creando interfaces virtuales SVI para que conmute entre VLANs directamente en capa 3.
 
-En la nube de Internet (IPv4) dividimos el enrutamiento según la topología: configuramos EIGRP 5 en la ruta superior (pasando por ISP_NET) y OSPFv2 proceso 1 (área 0) en la ruta inferior (pasando por ISP_FL). En los routers de frontera ISP_BOG e ISP_ESP aplicamos redistribución mutua entre OSPF y EIGRP para tener redundancia si se cae un enlace, y pusimos como pasivas las interfaces que miran hacia la empresa. Finalmente, para comunicar las redes IPv6 de Bogotá, la DMZ y Madrid, habilitamos EIGRPv6 (sistema autónomo 55) entre R1_BOG, R2_ESP y el switch multicapa.
+En la nube de Internet (IPv4) dividimos el enrutamiento según la topología: configuramos EIGRP 5 en la ruta superior (pasando por ISP_NET) y OSPFv2 proceso 1 (área 0) en la ruta inferior (pasando por ISP_FL)[3,4,5,6]. En los routers de frontera ISP_BOG e ISP_ESP aplicamos redistribución mutua entre OSPF y EIGRP para tener redundancia si se cae un enlace, y pusimos como pasivas las interfaces que miran hacia la empresa [1,2]. Finalmente, para comunicar las redes IPv6 de Bogotá, la DMZ y Madrid, habilitamos EIGRPv6 (sistema autónomo 55) entre R1_BOG, R2_ESP y el switch multicapa.
 
 #### Migración IPv6 sobre IPv4 y seguridad con VPN IPsec
 
 Como las sedes de Bogotá y Madrid trabajan en IPv6 pero el proveedor de Internet en el medio solo enruta IPv4, implementamos un túnel manual IPv6 sobre IPv4 (tunnel mode ipv6ip) mediante la interfaz Tunnel0 entre R1_BOG y R2_ESP. Así, los paquetes IPv6 se encapsulan dentro de paquetes IPv4 para cruzar la WAN pública.
 
-Para que esos paquetes no viajen en texto claro por Internet, configuramos una VPN IPsec sitio a sitio sobre las interfaces seriales s0/3/0 de R1_BOG y R2_ESP. En la Fase 1 (ISAKMP) definimos cifrado AES de 256 bits, hash SHA, clave precompartida (vpnEquipo5) y Diffie-Hellman grupo 5; en la Fase 2 usamos un transform-set con ESP (esp-aes y esp-sha-hmac) asociado a una ACL que intercepta y cifra todo el tráfico entre las IPs públicas 86.106.81.1 y 86.106.81.26.
+Para que esos paquetes no viajen en texto claro por Internet, configuramos una VPN IPsec sitio a sitio sobre las interfaces seriales s0/3/0 de R1_BOG y R2_ESP [8]. En la Fase 1 (ISAKMP) definimos cifrado AES de 256 bits, hash SHA, clave precompartida (vpnEquipo5) y Diffie-Hellman grupo 5; en la Fase 2 usamos un transform-set con ESP (esp-aes y esp-sha-hmac) asociado a una ACL que intercepta y cifra todo el tráfico entre las IPs públicas 86.106.81.1 y 86.106.81.26 [8].
 
 #### Gestión con SNMP y servicio adicional implementado
 
 Habilitamos el servicio SNMP con comunidades de lectura (RO) y escritura (RW) en cada sede y usamos las mismas ACLs extendidas en las interfaces de entrada para denegar el puerto UDP 161 a las VLANs de invitados y servidores, permitiendo que únicamente la VLAN 52 (Internal) gestione los equipos de su propia sede.
 
-Como ajuste adicional en el servicio de localización (Employee Tracker), diseñamos el Tracker Relay en la DMZ para que escuche en dos puertos TCP independientes al mismo tiempo (puerto 5000 para la App de Bogotá y puerto 6000 para el Dashboard de Madrid). Hicimos esto porque PC7 en Madrid recibe su IP por SLAAC y no tiene una dirección fija a la cual el servidor pueda iniciarle la conexión; al abrir el puerto 6000 en el Relay, PC7 se conecta como cliente TCP saliente hacia la IP fija de la DMZ y recibe los datos en tiempo real sin fallos.
+Como ajuste adicional en el servicio de localización (Employee Tracker), diseñamos el Tracker Relay en la DMZ para que escuche en dos puertos TCP independientes al mismo tiempo (puerto 5000 para la App de Bogotá y puerto 6000 para el Dashboard de Madrid)[11,12,13]. Hicimos esto porque PC7 en Madrid recibe su IP por SLAAC y no tiene una dirección fija a la cual el servidor pueda iniciarle la conexión; al abrir el puerto 6000 en el Relay, PC7 se conecta como cliente TCP saliente hacia la IP fija de la DMZ y recibe los datos en tiempo real sin fallos.
 
 ***
 
