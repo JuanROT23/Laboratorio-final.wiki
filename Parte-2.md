@@ -684,10 +684,51 @@ Cómo podemos ir implementando el código o que conceptos debemos de tener prese
 * https://docs.python.org/3/library/functions.html#dir
 
 
+***
 
 
+> Mensaje: 
 
+Se puede aplicar ACLs sobre las conexiones seriales? o túnel? 
 
+> Respuesta: 
 
+En un router Cisco real
 
+En principio, sí: una ACL IPv6 se aplica a una interfaz IPv6 con el comando ipv6 traffic-filter, y tanto la serial como el túnel son interfaces del router. Pero en esta topología, cada una tiene un problema distinto.
 
+En la serial: por la serial no viaja el tráfico IPv6 de los usuarios “a la vista”. Viaja dentro del túnel (IPv6 encapsulado en IPv4, protocolo 41) y además cifrado con IPsec:
+
+Una ACL IPv6 en la serial no ve nada, porque ahí solo hay paquetes IPv4.
+Una ACL IPv4 solo ve el encabezado exterior (las direcciones de los extremos y el protocolo ESP). No puede ver los puertos (80, 443, 161) de los usuarios, porque van cifrados. Además, una ACL mal hecha en una interfaz con crypto map puede romper la VPN.
+
+En el túnel: es el lugar correcto en teoría, porque ahí el tráfico ya está descifrado y desencapsulado, y se ven las direcciones y los puertos IPv6. Sería el punto natural para que cada router filtre lo que llega de la otra sede (filtrado en destino).
+
+En Packet Tracer
+
+El 2811 de Packet Tracer no permite aplicar ACLs en la interfaz de túnel. Al intentarlo:
+
+R1_BOG(config)#interface tunnel0
+R1_BOG(config-if)# ipv6 traffic-filter ACL_BLOQUEO_SNMP in
+                        ^
+% Invalid input detected at '^' marker.
+
+Se puede comprobar con la ayuda del CLI: ipv6 ? dentro de interface tunnel0 no muestra la opción traffic-filter, mientras que dentro de una subinterfaz sí aparece.
+
+La solución implementada: filtrar en el origen, de forma recíproca
+
+En lugar de filtrar lo que llega por el túnel, cada sede filtra lo que sale de sus propias VLANs, con ACLs de entrada en los gateways (las subinterfaces de R1_BOG y las SVIs del MLSW). Esto coincide con la regla general de Cisco: ubicar las ACLs extendidas lo más cerca posible del origen del tráfico que se quiere filtrar.
+
+La VLAN Internal de cada sede no puede enviar SNMP hacia ninguna dirección de los equipos de la otra sede, incluidas las direcciones del túnel.
+Las VLANs Guest y Server/Printer bloquean todo el SNMP.
+Las reglas de HTTP/HTTPS se aplican igual, en el origen.
+
+El resultado: ningún tráfico prohibido llega a entrar al túnel, porque se descarta en la primera puerta.
+
+La desventaja, reconocida como mejora futura: la protección de cada sede depende de que la otra esté bien configurada. En una red real se complementaría con filtrado en destino (en el túnel) y con SNMPv3 (defensa en profundidad).
+
+> Links de verificación de la información: 
+
+* https://www3-realm.cisco.com/en/US/docs/ios-xml/ios/ipv6/command/ipv6-i1.html
+* https://netacad.fit.vutbr.cz/wp-content/uploads/ccna/ccna2/v50/lectures/CCNA2_Chapter9.pdf
+* https://netacad.fit.vutbr.cz/wp-content/uploads/ccna/ccna4/ppt/CNv6_4_ACL.pdf
