@@ -27,6 +27,16 @@ Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la segu
 
 <img width="425" height="388" alt="image" src="https://github.com/user-attachments/assets/e70bc789-99f9-413a-a2a4-b29f823ce76e" />
 
+**C. Configuración de Interfaces Lógicas Loopback**
+
+
+Se configuran interfaces virtuales `Loopback0` en los routers corporativos y de frontera para proporcionar direcciones de gestión estables y permitir pruebas de alcanzabilidad independientes del estado físico de las interfaces seriales o Ethernet
+
+<img width="676" height="408" alt="image" src="https://github.com/user-attachments/assets/2145fe1b-8196-4722-bfb6-0daa297de91f" />
+
+<img width="600" height="416" alt="image" src="https://github.com/user-attachments/assets/66de2558-9a74-4f80-93cd-52abc336cd81" />
+
+
 
 ***
 
