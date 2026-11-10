@@ -623,7 +623,7 @@ if __name__ == "__main__":
 
 ***
 
-### ## Uso de inteligencia artificial
+## Uso de inteligencia artificial
 
 ### Modelos implementado: Claude Opus 5.5
 
