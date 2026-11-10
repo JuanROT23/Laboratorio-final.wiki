@@ -27,16 +27,6 @@ Para el switch multicapa (Multilayer_Switch)de capa 3, se hace configura la segu
 
 <img width="425" height="388" alt="image" src="https://github.com/user-attachments/assets/e70bc789-99f9-413a-a2a4-b29f823ce76e" />
 
-**C. Configuración de Interfaces Lógicas Loopback**
-
-
-Se configuran interfaces virtuales `Loopback0` en los routers corporativos y de frontera para proporcionar direcciones de gestión estables y permitir pruebas de alcanzabilidad independientes del estado físico de las interfaces seriales o Ethernet
-
-<img width="676" height="408" alt="image" src="https://github.com/user-attachments/assets/2145fe1b-8196-4722-bfb6-0daa297de91f" />
-
-<img width="600" height="416" alt="image" src="https://github.com/user-attachments/assets/66de2558-9a74-4f80-93cd-52abc336cd81" />
-
-
 
 ***
 
@@ -630,7 +620,51 @@ if __name__ == "__main__":
     main()
 
 
-```
+
+***
+
+## Uso de inteligencia artificial
+
+### Modelos implementado: Claude Opus 5.5
+
+> Mensaje: 
+
+Qué soluciones podemos implementar en nuestra topología dado que estábamos viendo documentación e identificamos que dos routers conectados directamente no pueden tener protocolos de enrutamiento dinámico diferentes, en este caso nosotros tenemos ISP_FL con OSPFv2 conectado directamente al ISP_NET con EIGRP. 
+
+> Respuesta: 
+
+<img width="1490" height="1448" alt="image" src="https://github.com/user-attachments/assets/ba5910ae-5bf8-4fd8-bb1b-9c29f3c17f7c" />
+
+> Recursos de donde saco la información y de donde confirmamos veracidad:
+
+* https://indect.fei.tuke.sk/SmerovacieAlgoritmyVpocitacovychSietach/Prednasky/en_ROUTE_v7_Ch04_Manipulating_Routing_Updates.pdf
+* https://www.scribd.com/presentation/659160637/En-Route-v7-Ch04
+* https://www.networkstraining.com/?p=740
+* https://community.cisco.com/t5/networking-knowledge-base/how-to-redistribute-routing-protocols/ta-p/3131169
+
+
+***
+
+> Mensaje: 
+
+Estamos configurando el DHCPv6 y lo vamos a manejar con DHCP sin estado pero los dispositivos nunca logran obtener la información DNS, que soluciones se pueden implementar y por qué estamos teniendo este error? 
+
+> Respuesta: 
+
+<img width="1498" height="1272" alt="image" src="https://github.com/user-attachments/assets/176b9583-6033-4bd6-8c8d-62477b8b4351" />
+
+> Links de verificación y de donde la inteligencia saco la información: 
+
+* https://community.cisco.com/t5/ipv6/dhcpv6-assigns-the-same-ipv6-to-multiple-hosts/td-p/4929165
+* https://community.cisco.com/t5/ipv6/dhcpv6-assigns-the-same-ipv6-to-multiple-hosts/m-p/4930714/highlight/true
+* https://community.cisco.com/t5/discusiones-routing-y-switching/multilayer-switch-ipv6-with-vlans/m-p/5219515
+* https://www.rfc-editor.org/rfc/rfc8415
+
+
+***
+
+
+
 
 
 
