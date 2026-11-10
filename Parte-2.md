@@ -665,6 +665,8 @@ Estamos configurando el DHCPv6 y lo vamos a manejar con DHCP sin estado pero los
 
 > Mensaje: 
 
+Cómo podemos ir implementando el código o que conceptos debemos de tener presentes para empezar con el desarrollo de las funcionalidades del Beacon y todo lo relacionado? Nos podrías ayudar con un código inicial para poder comprender. 
+
 > Respuesta 
 
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/e02123fa-2706-4ce9-bdfc-e921a38ae171" />
@@ -675,6 +677,11 @@ Estamos configurando el DHCPv6 y lo vamos a manejar con DHCP sin estado pero los
 
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/a062fac0-aad9-4f1f-8e5b-693dcbe10408" />
 
+
+> Links de donde se valido la información y saco la información: 
+
+* https://tutorials.ptnetacad.net/help/default/iot_python_api.htm
+* https://docs.python.org/3/library/functions.html#dir
 
 
 
