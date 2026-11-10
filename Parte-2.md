@@ -633,7 +633,7 @@ Qué soluciones podemos implementar en nuestra topología dado que estábamos vi
 
 > Respuesta: 
 
-<img width="1000" height="1000" alt="image" src="https://github.com/user-attachments/assets/ba5910ae-5bf8-4fd8-bb1b-9c29f3c17f7c" />
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/ba5910ae-5bf8-4fd8-bb1b-9c29f3c17f7c" />
 
 > Recursos de donde saco la información y de donde confirmamos veracidad:
 
@@ -651,7 +651,7 @@ Estamos configurando el DHCPv6 y lo vamos a manejar con DHCP sin estado pero los
 
 > Respuesta: 
 
-<img width="1000" height="1000" alt="image" src="https://github.com/user-attachments/assets/176b9583-6033-4bd6-8c8d-62477b8b4351" />
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/176b9583-6033-4bd6-8c8d-62477b8b4351" />
 
 > Links de verificación y de donde la inteligencia saco la información: 
 
