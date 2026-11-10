@@ -663,6 +663,21 @@ Estamos configurando el DHCPv6 y lo vamos a manejar con DHCP sin estado pero los
 
 ***
 
+> Mensaje: 
+
+> Respuesta 
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/e02123fa-2706-4ce9-bdfc-e921a38ae171" />
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/532ed8df-0e89-4100-951d-17874b396724" />
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/8246af9a-cac4-4d39-bb7e-4a15ae7cd5c3" />
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/a062fac0-aad9-4f1f-8e5b-693dcbe10408" />
+
+
+
+
 
 
 
