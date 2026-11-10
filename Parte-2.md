@@ -732,3 +732,10 @@ La desventaja, reconocida como mejora futura: la protección de cada sede depend
 * https://www3-realm.cisco.com/en/US/docs/ios-xml/ios/ipv6/command/ipv6-i1.html
 * https://netacad.fit.vutbr.cz/wp-content/uploads/ccna/ccna2/v50/lectures/CCNA2_Chapter9.pdf
 * https://netacad.fit.vutbr.cz/wp-content/uploads/ccna/ccna4/ppt/CNv6_4_ACL.pdf
+
+
+***
+
+## ¿Cómo se realizó la validación de la información? 
+
+Como bien pudimos observa después de cada mensaje le preguntábamos a la IA sobre las fuentes de donde saco la información, por lo que nosotros nos sentábamos a revisarla y hacíamos la respectiva prueba.
