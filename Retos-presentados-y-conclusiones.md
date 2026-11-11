@@ -31,8 +31,8 @@ Finalmente concluimos que lo mejor seria hacer uso del SNMP en el router que si 
 
 # Conclusiones: 
 
-En este laboratorio pudimos identificar de manera adecuada lo importate y delicadas que llegan a ser las redes. Muchas veces pensamos que los datos a través de la nube se hacen de manera totalmente segura y que un individuo no podría llegar a vulnerar nuestros datos y hacer cualquier cosa con ellos. En este caso rescatamos la importancia del uso de encriptación de información y manejo de listas de control de acceso dentro de una VLAN para aprovechar al máximo todas sus ventajas que nos dan estas mismas. 
+Este laboratorio evidenció lo delicada que es la gestión de una red distribuida. Comúnmente se asume que el tráfico sobre Internet es privado, pero al tener que integrar sedes intercontinentales comprobamos la necesidad absoluta de proteger los datos en tránsito. La combinación del túnel IPv6 sobre IPv4 para lograr la conectividad, junto con la encriptación IPsec y las listas de control de acceso, demostró cómo se debe blindar una red empresarial contra posibles vulnerabilidades e interceptaciones.
 
-De igual manera nos ayudo a la resolución de problemas en la red y a la búsqueda de información confiable para poder realizar este tipo de laboratorios. 
+El proyecto nos exigió ir más allá de la simple configuración de comandos. Al enfrentarnos a las limitaciones del simulador, fortalecimos nuestra capacidad para aislar errores capa por capa (verificando desde la conectividad ICMP hasta los puertos UDP/TCP), lo que nos permitió encontrar soluciones alternativas válidas y mantener el cumplimiento de todos los requerimientos técnicos.
 
-Finalmente dejándonos ver un poco más en profundidad cómo se maneja una red en el mundo real con todos los servicios y configuraciones requeridas y a tener en cuenta procesos de encriptación para la protección de datos. 
+Finalmente, la integración simultánea de enrutamiento dinámico (OSPF y EIGRP), segmentación lógica (VLANs), servicios de infraestructura (DHCPv6 y DNS), telemetría IoT y criptografía, nos brindó una perspectiva profunda de cómo se administra y asegura una arquitectura de red moderna en el mundo real.
